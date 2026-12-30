@@ -3,7 +3,7 @@
 An independent project on **Myntra**, built from public information by Aditya Gupta, B.Tech, NSUT.
 It is not affiliated with or endorsed by Myntra.
 
-**Live prototype:** {{LIVE_URL}}  |  **Report:** [report/report.pdf](report/report.pdf)
+**Live prototype:** https://myntra-evidence-ledger.vercel.app  |  **Report:** [report/report.pdf](report/report.pdf)
 
 > **Data categories.** The 6,000 exception cases and their evidence signals are **synthetic** (`data_category =
 > 'synthetic'` on every row). App Store reviews are **live** public data. Complaint counts are a **customer-reported
