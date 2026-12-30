@@ -1,0 +1,13 @@
+claim,source,data_category,strength,verdict
+Seller weekly alert and style table exist,"BusinessWaala seller guides, Dec 2026",public secondary,Medium,"Keep, qualified"
+Pickups collected but status not updated,Dated complaints in pilot n=72,customer-reported,"Medium existence, weak rate",Keep as reported
+QC photo or specific reason not shown to customer,Complaints; no public doc,customer-reported,Weak-medium,Qualify: cannot verify
+Wrong-product claims rejected despite photos,Dated complaints in pilot n=72,customer-reported,Medium existence,"Keep, qualified"
+"No evidence, no penalty",Slogan in earlier idea,none,None,Removed; replaced by the revised principle
+In-app photo proves the wrong item,Assumption,assumption,Weak,Removed; photo is one signal
+India fashion returns 20-25%,Unicommerce benchmark,public benchmark,Medium industry,"Keep, labelled, not Myntra"
+37% of deliveries need another attempt,"Ken Research survey, Dec 2026",public benchmark,"Medium, delivery-wide",Context only
+Exception share 2/5/10% of returns,Scenario,assumption,None direct,Scenarios only
+Brand return spikes noticed only in monthly reviews,Myntra CE intern JD (official PDF),verified Myntra,Strong,"Keep, quote JD; internal CE, not seller portal"
+Ledger cuts wrong decisions by X%,This project's synthetic data,synthetic,Assumption,Say: in a synthetic scenario
+Complaint base 200-500,Not yet collected,customer-reported,Pilot n=72 only,Disclose pilot; protocol documented

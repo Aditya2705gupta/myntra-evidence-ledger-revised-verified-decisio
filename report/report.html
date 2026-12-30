@@ -2,28 +2,189 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Evidence Ledger revised: verified decisions for Myntra post-purchase exceptions</title>
+  <title>Evidence Ledger: verified decisions for Myntra post-purchase exceptions</title>
   <style>
-    @page { margin: 18mm; }
-    body { font: 11pt/1.5 Georgia, serif; color: #222; max-width: 680px; margin: 0 auto; }
-    h1 { font-size: 22pt; margin: 0 0 4px; }
-    h2 { font: 600 13pt Helvetica, Arial, sans-serif; margin: 24px 0 6px; }
-    .sub, .note { font: 9pt Helvetica, Arial, sans-serif; color: #666; }
-    table { border-collapse: collapse; width: 100%; font: 9.5pt Helvetica, Arial, sans-serif; }
-    th, td { border-bottom: 1px solid #ddd; padding: 5px 8px; text-align: left; }
-    img { max-width: 100%; }
+    @page { size: A4; margin: 16mm 18mm; }
+    body { font: 10.5pt/1.5 Georgia, serif; color: #1d2329; max-width: 690px; margin: 0 auto; }
+    h1 { font: 700 21pt/1.2 Helvetica, Arial, sans-serif; margin: 0 0 6px; }
+    h2 { font: 700 13pt Helvetica, Arial, sans-serif; margin: 22px 0 6px; }
+    h3 { font: 700 10.5pt Helvetica, Arial, sans-serif; margin: 14px 0 4px; }
+    p { margin: 0 0 8px; }
+    .sub, .note { font: 9pt/1.4 Helvetica, Arial, sans-serif; color: #5a6470; }
+    .num { font: 700 30pt Helvetica, Arial, sans-serif; color: #b8104d; margin: 10px 0 0; }
+    .box { border-left: 3px solid #b8104d; padding: 6px 12px; background: #fbf3f6; margin: 10px 0; font: 9.5pt/1.45 Helvetica, Arial, sans-serif; }
+    table { border-collapse: collapse; width: 100%; font: 8.8pt/1.35 Helvetica, Arial, sans-serif; margin: 6px 0 10px; }
+    th, td { border-bottom: 1px solid #dde2e7; padding: 4px 6px; text-align: left; vertical-align: top; }
+    th { color: #5a6470; font-weight: 600; }
+    td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+    img { max-width: 100%; display: block; margin: 6px 0; }
+    ul, ol { margin: 0 0 8px; padding-left: 20px; }
+    .page { break-before: page; }
   </style>
 </head>
 <body>
-  <h1>Evidence Ledger revised: verified decisions for Myntra post-purchase exceptions</h1>
-  <p class="sub">An independent project on Myntra by Aditya Gupta, NSUT. Synthetic data.</p>
-  <h2>Problem</h2><p>REPLACE: problem and public evidence.</p>
-  <h2>The customer</h2><p>REPLACE: who feels it, where in their journey, real quotes.</p>
-  <h2>Product thinking</h2><p>REPLACE: why this first, success and guardrail metrics, smallest version, trade-off.</p>
-  <h2>Approach</h2><p>REPLACE: data, SQL, model, prototype.</p>
-  <h2>Findings</h2><p>REPLACE: numbers from the code, with a table or chart.</p>
-  <h2>Recommendation</h2><p>REPLACE: what to change, who owns it, expected impact, how to test it.</p>
-  <h2>How I used AI</h2><p>REPLACE: what Claude generated, what was checked by hand, one correction.</p>
-  <p class="note">Not affiliated with or endorsed by Myntra.</p>
+  <h1>Stop closing Myntra returns against shoppers on evidence nobody checked</h1>
+  <p class="sub">An independent project on Myntra by Aditya Gupta, B.Tech, NSUT. 30 Dec 2026. Not affiliated with or endorsed by Myntra.
+    Exception cases and signals are synthetic; App Store reviews are live; complaint counts are a customer-reported pilot.</p>
+
+  <p class="num">56%</p>
+  <p>of today's adverse decisions (2,836 of 5,061) stood on incomplete, conflicting or suspect evidence, in a synthetic
+    sample of 6,000 disputed exceptions. With an evidence rule, wrong adverse decisions fall from 2,308 to 497 in that
+    synthetic scenario, at 47.6 investigations per 100 exceptions.</p>
+
+  <h2>1. The question</h2>
+  <p>For a Business Analyst in Myntra Customer Experience, Post-Purchase: <b>how many adverse decisions in disputed
+    exceptions are taken while the evidence is incomplete or conflicting, and what would "no irreversible adverse
+    decision without verification" change, at what workload?</b></p>
+  <p>Scope is three exceptions: a return pickup marked failed, a disputed doorstep QC rejection, and a wrong-item claim
+    closed as "correct item". Exchange, refund reconciliation and delivered-not-received are future extensions.</p>
+  <div class="box"><b>Principle.</b> No conclusive evidence, no irreversible adverse decision without verification.
+    Incomplete evidence gets a retry or re-inspection with the return window protected; conflicting evidence freezes the
+    outcome for a human review; suspected tampering gets more checks and a second reviewer, never a penalty on suspicion.
+    Never an automatic refund, approval, rejection or penalty. Missing evidence proves nobody right.</div>
+
+  <h2>2. Evidence and data</h2>
+  <table>
+    <tr><th>Source</th><th>Category</th><th>What it supports</th></tr>
+    <tr><td>Myntra CE intern JD (official PDF)</td><td>verified Myntra</td><td>Post-Purchase charter; brand return spikes "usually" noticed only in monthly reviews (internal CE, distinct from the seller portal's weekly alerts)</td></tr>
+    <tr><td>Web account audit, 30 Dec 2026</td><td>directly observed (web)</td><td>Order list, Help, FAQ wording on pickup failure (re-initiate only inside the window); no app exception screens observed</td></tr>
+    <tr><td>Public posts, Jul to Dec 2026 (Threads, Instagram, LinkedIn, Trustpilot)</td><td>customer-reported</td><td>Pickups failed with no visit or call; QC declines with windows closed; wrong-item claims closed despite photos</td></tr>
+    <tr><td>Complaint pilot, n = 72 (wrong product 33, QC 20, pickup 19)</td><td>customer-reported</td><td>The problems exist. Self-selected: no incidence. 200 to 500 protocol documented, not completed</td></tr>
+    <tr><td>App Store India reviews, 1,500 (Myntra, AJIO, Nykaa Fashion)</td><td>live, fetched 30 Dec 2026</td><td>Mention rate of the three exceptions in 1-2 star reviews</td></tr>
+    <tr><td>6,000 exceptions, 30,000 evidence signals</td><td>synthetic</td><td>Everything sized in this report. Mix follows the pilot's 33:20:19 as a shape only</td></tr>
+  </table>
+  <p class="note">Industry figures (fashion returns 20 to 25%, 37% of deliveries needing another attempt) are public benchmarks and are not used as Myntra performance.</p>
+
+  <h2>3. Method</h2>
+  <p><b>Evidence framework.</b> Each case carries the signals the brief lists for its exception, each with a reliability
+    weight (high 3, medium 2, low 1) and the side it supports.</p>
+  <table>
+    <tr><th>Exception</th><th>High (3)</th><th>Medium (2)</th><th>Low (1)</th><th>Recorded, no side</th></tr>
+    <tr><td>Pickup</td><td>item scan</td><td>call log, coarse GPS</td><td>disposition code, shopper statement</td><td></td></tr>
+    <tr><td>QC</td><td>tag and identity check</td><td>QC checklist, QC photo</td><td>shopper photo</td><td>inspector and hub</td></tr>
+    <tr><td>Wrong item</td><td>dispatch scan, hub inspection</td><td>packing weight</td><td>shopper photo</td><td>AWB label</td></tr>
+  </table>
+  <p><b>Rule</b> (one rule in <code>ledger.py</code>, the SQL and the page, tested to agree): tamper flag = suspected;
+    both sides at weight 2 or more = conflicting; one side at weight 3 or more <i>from at least two agreeing records</i>,
+    other side under 2 = verified; anything else = incomplete. Whether a signal is actually collected at Myntra must be
+    verified internally; the rule assumes nothing.</p>
+  <p><b>Today's decision</b> is an illustrative assumption: follow the system-of-record signal (disposition code, QC
+    checklist, dispatch scan), and count a missing record against the shopper. <b>Ledger:</b> verified states decide;
+    all others go to an investigation that reaches the right answer 90% of the time (assumed; 80 to 95% tested).</p>
+  <p><b>Analysis.</b> 10 Postgres queries on Neon (CTEs, FILTER, window functions: share, LAG, rolling average, running
+    total, RANK, percentile_cont, Wilson intervals), and Python for data quality, Pareto, sensitivity and charts. No ML.</p>
+
+  <h2 class="page">4. Findings</h2>
+  <h3>4.1 Most adverse decisions are not verified</h3>
+  <img src="figures/adverse_by_evidence.png" alt="Evidence behind today's adverse decisions by exception type">
+  <table>
+    <tr><th>Evidence behind today's adverse decision</th><th class="n">Decisions</th><th class="n">% of adverse</th><th class="n">Shopper was right</th></tr>
+    <tr><td>Verified against the shopper</td><td class="n">2,225</td><td class="n">44.0</td><td class="n">12.0%</td></tr>
+    <tr><td>Conflicting</td><td class="n">1,519</td><td class="n">30.0</td><td class="n">85.8%</td></tr>
+    <tr><td>Incomplete</td><td class="n">670</td><td class="n">13.2</td><td class="n">47.2%</td></tr>
+    <tr><td>Verified for the shopper</td><td class="n">406</td><td class="n">8.0</td><td class="n">94.1%</td></tr>
+    <tr><td>Suspected</td><td class="n">241</td><td class="n">4.8</td><td class="n">16.6%</td></tr>
+  </table>
+  <p>Root cause, in the synthetic model: today's rule trusts one record. Where a stronger record disagrees, the case is
+    still closed. The wrong decisions concentrate in the conflicting group, which the ledger freezes for review.</p>
+
+  <h3>4.2 The ledger trades workload for correctness</h3>
+  <img src="figures/today_vs_ledger.png" alt="Today vs ledger: wrong adverse decisions, fraud passed, windows expired">
+  <table>
+    <tr><th>Evidence needed (weight)</th><th class="n">Wrong adverse, 90% accuracy</th><th class="n">Investigations per 100</th><th class="n">Fraud passed</th></tr>
+    <tr><td>Today (no rule)</td><td class="n">2,308</td><td class="n">0</td><td class="n">7</td></tr>
+    <tr><td>3 (chosen)</td><td class="n">497</td><td class="n">47.6</td><td class="n">42</td></tr>
+    <tr><td>4</td><td class="n">473</td><td class="n">55.4</td><td class="n">38</td></tr>
+    <tr><td>5</td><td class="n">452</td><td class="n">61.3</td><td class="n">38</td></tr>
+    <tr><td>6</td><td class="n">340</td><td class="n">80.6</td><td class="n">45</td></tr>
+  </table>
+  <p>Weight 3 takes most of the gain. Of the 2,856 investigations, 700 are retries or re-inspections and 2,156 are human
+    reviews. Fraud passed rises from 7 to 42: today's rule rarely lets fraud through because it rarely lets anyone
+    through. Windows expired unresolved fall from 824 to 129. At 80% accuracy wrong decisions are 703; at 95%, 393.</p>
+  <p><b>Cost grid (assumptions, not a forecast):</b> at ₹60 to ₹200 per investigation and ₹300 to ₹1,000 per wrong
+    adverse decision, the net change per 1,000 exceptions runs from ₹273,340 saved to ₹4,630 more cost. It only costs
+    more when investigations are expensive and wrong decisions are cheap.</p>
+
+  <h3 class="page">4.3 Missing signals cluster, and show up weekly</h3>
+  <p>A planted packing-weight outage at FC-DEL-2 (9 to 30 Nov) lifts its wrong-product "no conclusive evidence" share
+    to 83.1% against a trailing four-week average of 59.3%: flagged in its first week (rule: 15 points above, 30 or more
+    cases). One other FC-DEL-2 week (21 Sep) is flagged, a false alarm in a synthetic series. FC-DEL-2 holds 34.9% of
+    unverified adverse decisions, mostly because it has the most volume, so the drilldown shows rates with Wilson
+    intervals and does not rank groups under 100 cases.</p>
+
+  <h3>4.4 QC overturns need a floor before they rank</h3>
+  <table>
+    <tr><th>Category</th><th class="n">Appeals</th><th class="n">Overturned</th><th>95% interval</th><th>Floor</th></tr>
+    <tr><td>Ethnic sets</td><td class="n">103</td><td class="n">36.9%</td><td>28.2 to 46.5%</td><td>clears 100</td></tr>
+    <tr><td>Footwear</td><td class="n">87</td><td class="n">34.5%</td><td>25.3 to 44.9%</td><td>below 100</td></tr>
+    <tr><td>Bags</td><td class="n">104</td><td class="n">28.8%</td><td>21.0 to 38.2%</td><td>clears 100</td></tr>
+    <tr><td>Dresses</td><td class="n">74</td><td class="n">23.0%</td><td>14.9 to 33.7%</td><td>below 100</td></tr>
+  </table>
+  <p class="note">Four of seven categories shown; all intervals overlap, so no category is a finding yet. Floor sensitivity across all drilldown cells: 133 clear 50 cases, 114 clear 100, 74 clear 200.</p>
+
+  <h3>4.5 The cost to the shopper</h3>
+  <p>A wrong adverse decision brings 3.55 contacts per pickup case against 1.78 for a correct one (QC 3.38 vs 1.87,
+    wrong item 3.48 vs 1.80), and first-contact resolution falls to about 19%. 53.6% of wrong pickup decisions let the
+    window expire. These rates are synthetic assumptions; the point is what to measure.</p>
+
+  <h3>4.6 What shoppers write (live)</h3>
+  <table>
+    <tr><th>App</th><th>Review dates</th><th class="n">1-2 star</th><th class="n">Pickup</th><th class="n">QC</th><th class="n">Wrong item</th><th class="n">Name one</th></tr>
+    <tr><td>Myntra</td><td>23 to 28 Dec 2026</td><td class="n">49</td><td class="n">4</td><td class="n">0</td><td class="n">3</td><td class="n">10.2%</td></tr>
+    <tr><td>AJIO</td><td>29 Jun to 28 Dec 2026</td><td class="n">350</td><td class="n">20</td><td class="n">18</td><td class="n">51</td><td class="n">21.4%</td></tr>
+    <tr><td>Nykaa Fashion</td><td>22 Jul to 28 Dec 2026</td><td class="n">367</td><td class="n">60</td><td class="n">14</td><td class="n">35</td><td class="n">25.6%</td></tr>
+  </table>
+  <p class="note">A keyword rule; against labels written by reading each review it agrees on 46 of 53 Myntra reviews and finds 8 of 15 in-scope complaints with no false alarms, so these are floors. Windows differ; not incidence.</p>
+
+  <h2 class="page">5. Recommendation</h2>
+  <ol>
+    <li><b>Adopt the rule for the three exceptions</b>, starting in shadow mode for four weeks (compute the state, change
+      nothing), then an A/B by pincode cluster. Owner: CE Post-Purchase with returns operations. Decision rule: ship if
+      correct resolution within the window rises with fraud losses and investigations per 100 inside agreed limits.</li>
+    <li><b>Show an evidence receipt on the order page</b>: records present, missing or conflicting; next step and date;
+      "window protected". Owner: post-purchase product. Measure repeat contacts, reopen rate and CSAT with its response rate.</li>
+    <li><b>Run a weekly evidence-completeness flag</b> per FC, courier and hub, with a 30-case minimum and Wilson intervals.
+      Owner: CE analytics.</li>
+    <li><b>First, verify signal availability internally</b>: packing weight, packing video, OTP, GPS, QC photo, and whether
+      they join to the case. Riders and sellers are not blamed for incomplete records; their data stays masked by role.</li>
+  </ol>
+  <h3>Metrics</h3>
+  <p><b>Primary:</b> disputed exceptions resolved correctly / opened cohort; median and p90 days with open share; repeat
+    contacts per exception; first-contact resolution with a reopen window; CSAT with response rate; windows expired while
+    unresolved; cost per correct resolution. <b>Guardrails:</b> verified fraud losses, incorrect approvals and rejections
+    from a QA audit, unnecessary attempts, false positives, rider and seller workload per 100 exceptions, abandonment.
+    Fewer contacts is not success unless resolution, CSAT or reopen rate also improve.</p>
+
+  <h2>6. Claim validation</h2>
+  <table>
+    <tr><th>Claim</th><th>Source</th><th>Category</th><th>Verdict</th></tr>
+    <tr><td>Brand return spikes noticed only in monthly reviews</td><td>Myntra CE intern JD</td><td>verified Myntra</td><td>Keep, quoted; internal CE, not seller portal</td></tr>
+    <tr><td>Seller weekly alerts and style table exist</td><td>BusinessWaala seller guides, Dec 2026</td><td>public secondary</td><td>Keep, qualified</td></tr>
+    <tr><td>Pickups collected but status not updated</td><td>pilot complaints</td><td>customer-reported</td><td>Keep as reported; no rate</td></tr>
+    <tr><td>QC photo or reason not shown</td><td>complaints; no public doc</td><td>customer-reported</td><td>Cannot verify; app may show it</td></tr>
+    <tr><td>Wrong-item claims rejected despite photos</td><td>pilot complaints</td><td>customer-reported</td><td>Keep, qualified</td></tr>
+    <tr><td>In-app photo proves the wrong item</td><td>assumption</td><td>assumption</td><td>Removed: one signal only</td></tr>
+    <tr><td>"No evidence, no penalty"</td><td>earlier slogan</td><td>none</td><td>Replaced by the revised principle</td></tr>
+    <tr><td>Exception share 2/5/10% of returns</td><td>scenario</td><td>assumption</td><td>Scenarios only</td></tr>
+    <tr><td>Ledger cuts wrong decisions 78%</td><td>this project</td><td>synthetic</td><td>Synthetic scenario only</td></tr>
+    <tr><td>Complaint base 200 to 500</td><td>not yet collected</td><td>customer-reported</td><td>Pilot of 72 disclosed</td></tr>
+  </table>
+
+  <h2>7. Limitations and remaining uncertainties</h2>
+  <ul>
+    <li>Cases, signals, true causes and today's rule are synthetic assumptions; real numbers will differ. Real data has no
+      true cause, so a QA audit sample must stand in for "wrong decision".</li>
+    <li>The complaint pilot (n = 72) is self-selected; no incidence. App exception screens were not observed; absence of
+      public information is not proof of absence.</li>
+    <li>Unknown from outside: which signals are collected and joinable, OTP coverage, the current SPF version, the internal
+      exception dashboard, true exception incidence.</li>
+    <li>Live reviews: Myntra's window is six days and mostly positive; rivals' is about six months.</li>
+  </ul>
+
+  <h2>8. How I used AI</h2>
+  <p>Claude wrote most of the code, SQL and copy from the brief. I checked every number against <code>analysis.py</code>,
+    the SQL against the Python rule (a test), and the page's slider maths against <code>ledger.py</code>. One correction:
+    the first rule called a case verified on one strong record with its counter-signal missing, which made a signal outage
+    look like better evidence; verified now needs two agreeing records.</p>
 </body>
 </html>

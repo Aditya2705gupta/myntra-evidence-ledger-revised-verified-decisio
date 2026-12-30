@@ -1,0 +1,568 @@
+{
+ "made_with": "made with Claude (claude-opus-5-5), labels written by hand-reading each review; test set inputs are synthetic",
+ "task": "Label each low-rated (1-3 star) Myntra App Store review with its post-purchase exception type and whether the customer says they have evidence (photos, video, invoice, call recording).",
+ "labels": {
+  "delivery_failed": "order not delivered, marked delivered but not received, delayed or cancelled after payment",
+  "wrong_or_not_as_shown": "wrong, damaged, used, fake or not-as-shown item received",
+  "refund_stuck": "refund delayed, short or refused",
+  "return_pickup_failed": "return or exchange pickup not done or refused",
+  "support_unreachable": "support unreachable or unhelpful, no specific exception named",
+  "not_post_purchase": "not a post-purchase exception (app bugs, UX, login, praise, catalogue)"
+ },
+ "source": "data/live/reviews.csv (app == Myntra, rating <= 3)",
+ "outputs": [
+  {
+   "review_id": "14969842126",
+   "rating": 1,
+   "input": "Now Iam restricted. I didn’t get my ordered and also i didn’t get my money back 😏😏",
+   "label": "delivery_failed",
+   "evidence_offered": false
+  },
+  {
+   "review_id": "14969556952",
+   "rating": 1,
+   "input": "Bad experience. Don’t pay in advance they don’t deliver on time and no proper reply from customer care put COD",
+   "label": "delivery_failed",
+   "evidence_offered": false
+  },
+  {
+   "review_id": "14968981669",
+   "rating": 1,
+   "input": "Extremely Disappointing Experience with Myntra – Wrong Product Delivered, yet charged platform fee.. Myntra has managed to turn a simple shopping experience into a complete headache. We received a completely wrong product. What’s even more concerning is that the outer box had the correct product name, ship to and address but the invoice inside mentioned a completely different ship to and address along with a significantly cheaper price. This raises serious questions about Myntra’s product verification and packaging process. Now comes the frustrating part. While initiating the return for the wrong product delivered by Myntra, I noticed that ₹23 is being charged as a platform fee. Usually, this fee is around ₹5, so ₹23 is already unusually high. When I questioned why this amount was being deducted despite the mistake being entirely Myntra’s, the response was simply: “As per our policy, platform fees are non-refundable.” Really? So even when Myntra delivers the wrong product, the customer is expected to bear the platform fee? To make matters worse, when customer support is asking me to wait for separate platform-fee refund until the return pickup is completed and then call them AGAIN to raise the Platform Fee issue. Why can’t the complaint be registered now when I am already informing you about it proactively? Why should customers have to repeat the entire process and waste more time to get an issue addressed that was caused by the company? And Myntra’s preferred solution is to exchange the product. But the replacement will arrive much later, whereas this product was supposed to be a gift for someone. The purpose and timing of the purchase are already compromised. Now I am expected to wait for an exchange delivery date because Myntra made a mistake? Imagine how many customers must simply give up pursuing such issues because they don’t have the time or patience to repeatedly call customer care, listen to the same scripted apologies, and explain the same problem. “We are sorry for the inconvenience.” “You are our valuable customer.” “You won’t face this issue again.” But where is the actual accountability? How can a company deliver the wrong product, have a mismatch between the box label and invoice, delay the replacement, refuse to refund its platform fee, and then make the customer run around for a resolution? A customer should not have to pay for a company’s mistake. A non-refundable fee policy should not be used as an excuse to avoid addressing an incorrect delivery. Being a valuable customer should mean receiving fair treatment, not repeatedly hearing scripted apologies without any meaningful resolution. Myntra, customers are not asking for favours. We are asking you to deliver what we ordered and take responsibility when you fail to do so. This experience has seriously affected my trust in Myntra. I would genuinely think twice before shopping here again.",
+   "label": "wrong_or_not_as_shown",
+   "evidence_offered": true
+  },
+  {
+   "review_id": "14968845265",
+   "rating": 1,
+   "input": "Good service but pathetic app design and UX. As a fashion provider, Myntra is very good. But the app is so pathetic. No taste in UI or UX, confusing structure, terrible speed, and lots of bugs. Reloads constantly the moment you switch to a different app and come back to Myntra. Do product managers actually use their own product? How do you not feel any shame?",
+   "label": "not_post_purchase",
+   "evidence_offered": false
+  },
+  {
+   "review_id": "14968513236",
+   "rating": 1,
+   "input": "worst online shopping experience. Worst online shopping experience! I placed multiple orders on Myntra, but not a single order was delivered. Every time, the delivery status changes to “Delivery Delayed” on the promised delivery date itself. I tried contacting customer support through calls, emails, the Grievance Officer and social media, but received no proper response. It is extremely disappointing that a company like Myntra cannot even provide basic delivery updates or customer support. I have lost my trust in Myntra. Customers deserve better service and accountability. Very disappointing experience. I would not recommend this app.",
+   "label": "delivery_failed",
+   "evidence_offered": false
+  },
+  {
+   "review_id": "14967669663",
+   "rating": 1,
+   "input": "Worst service I have ever faced. I have order on 20th dec but not yet delivered and customer service has not given proper support.. one star also not eligible….",
+   "label": "delivery_failed",
+   "evidence_offered": false
+  },
+  {
+   "review_id": "14966528621",
+   "rating": 1,
+   "input": "Music getting stop. When im listing to music if i open the myntra application the music getting stop without any reason",
+   "label": "not_post_purchase",
+   "evidence_offered": false
+  },
+  {
+   "review_id": "14965374126",
+   "rating": 1,
+   "input": "Faltu app hai. Delivery delayed kar ke fir cancel kar dete hai aur chargers bhi lagate hai",
+   "label": "delivery_failed",
+   "evidence_offered": false
+  },
+  {
+   "review_id": "14964777587",
+   "rating": 1,
+   "input": "Worst customer service. I’m trying to connect them for last 15days and I could reach them only 3 to 4 times . It was Myntra’s fault regarding a product delivery but now neither they are responding nor refunding..",
+   "label": "refund_stuck",
+   "evidence_offered": false
+  },
+  {
+   "review_id": "14964739016",
+   "rating": 3,
+   "input": "Not that much quality as shown in picture. Justified price in my opinion is 800/-.the quality is not adequate as mentioned in the description.zips are also in that quality.Finally 3star rating only.Here I don’t have choice to reject the product because my kid likes this so I kept this one.I purchased this bag for 1400/- that’s too expensive I think",
+   "label": "wrong_or_not_as_shown",
+   "evidence_offered": false
+  },
+  {
+   "review_id": "14964142550",
+   "rating": 1,
+   "input": "Return my money now😡😡😡😡😡😡😡😡😡. RETURN MY MONEY AND RESOLVE THIS ISSUE IMMEDIATELY! This is absolutely pathetic and unacceptable. Myntra has already collected my returned product, but my return status is still showing as pending. Neither have I received my refund nor has anyone from Myntra bothered to contact me. What kind of service is this? You take the customer’s product back, hold their hard-earned money, and then completely disappear when it comes to processing the refund. No calls, no proper updates, no resolution, and absolutely ZERO accountability! I am extremely frustrated with the way Myntra is treating its customers. I should not have to keep chasing your team for MY OWN MONEY. This is not just poor customer service; it is a complete lack of responsibility towards customers. MYNTRA TEAM: STOP IGNORING THIS COMPLAINT AND CONTACT ME IMMEDIATELY. I WANT MY RETURN STATUS UPDATED AND MY FULL REFUND PROCESSED WITHOUT ANY MORE DELAYS. I genuinely regret shopping from Myntra and would strongly discourage others from trusting this kind of customer service.",
+   "label": "refund_stuck",
+   "evidence_offered": false
+  },
+  {
+   "review_id": "14964084858",
+   "rating": 1,
+   "input": "No return picked. ordered Wrogn pant from myntra still not picked from 15 days still ists pending",
+   "label": "return_pickup_failed",
+   "evidence_offered": false
+  },
+  {
+   "review_id": "14964049240",
+   "rating": 1,
+   "input": "Customer support sucks. They just can’t manage a return. 2 weeks. Spent over in hour on calls. And yet, when guys comes for pick up, he has no info about the fact that I got the wrong product. Shameless people.",
+   "label": "return_pickup_failed",
+   "evidence_offered": false
+  },
+  {
+   "review_id": "14964034384",
+   "rating": 1,
+   "input": "They don't deliver the product. I have placed my order. I have purchased 10 products. Not even one was delivered and spoke to customer service multiple times and finally i cancelled my orders and got my refund after a month of following up them. Worst app.",
+   "label": "delivery_failed",
+   "evidence_offered": false
+  },
+  {
+   "review_id": "14963844099",
+   "rating": 1,
+   "input": "Autoplay videos stops music every time. Every time I open Myntra, my music stops because a video starts playing automatically. This is very annoying. Please add an option to turn off autoplay videos, or at least don't interrupt music playing in the background.",
+   "label": "not_post_purchase",
+   "evidence_offered": false
+  },
+  {
+   "review_id": "14963715269",
+   "rating": 1,
+   "input": "worst customer care and app. worst grievance and customer empathy",
+   "label": "support_unreachable",
+   "evidence_offered": false
+  },
+  {
+   "review_id": "14963681912",
+   "rating": 1,
+   "input": "Fraud app. They cancel the order themselves afrer 2 days though u had ordered the product, they accepted the order , the payment was done the product is still available but now they want to sell it for higher price it is clearly cheating the customers",
+   "label": "delivery_failed",
+   "evidence_offered": false
+  },
+  {
+   "review_id": "14963588002",
+   "rating": 1,
+   "input": "Please fix video autoplay interfering with background music. Myntra’s automatic promotional video playback interrupts Apple Music streaming whenever I open the app. I frequently listen to music over Bluetooth while browsing, and having my music pause every time I open Myntra is extremely frustrating. There is no in-app option to disable video autoplay. I even tried disabling Auto-Play Video Previews through my iPhone’s Accessibility settings, but Myntra appears to override this system-level preference and continues playing videos automatically. This is particularly disappointing because users should have control over how and when videos play, especially when they are already listening to music through another app. Please introduce a proper video autoplay toggle and ensure that promotional videos respect iOS background audio settings instead of interrupting music playback. Browsing Myntra should not mean having to sacrifice the ability to listen to Apple Music in the background. This is a basic user-experience issue that deserves attention.",
+   "label": "not_post_purchase",
+   "evidence_offered": false
+  },
+  {
+   "review_id": "14963298811",
+   "rating": 3,
+   "input": "Great. Great",
+   "label": "not_post_purchase",
+   "evidence_offered": false
+  },
+  {
+   "review_id": "14961173278",
+   "rating": 1,
+   "input": "MYNTRA is a Big SCAM Now. despite my return request raised on time, no one came to pick up the item even after given estimated date. i had again cancelled and raise new return request subsequently but still the date passed but no pick up happened. Customer care is too sluggish and slow in responding, they ate not even bothered to resolve the issue.",
+   "label": "return_pickup_failed",
+   "evidence_offered": false
+  },
+  {
+   "review_id": "14960923417",
+   "rating": 1,
+   "input": "Worst. WORST app ever!! They show the product delivered without delivering and do not return to support call request. Not once, not twice, but three times it happened with me. A lot of effort and money you put in to select a product and they disrespect you. Highly recommended NOT BUYING WITH MYNTRA!!!",
+   "label": "delivery_failed",
+   "evidence_offered": false
+  },
+  {
+   "review_id": "14960816659",
+   "rating": 1,
+   "input": "Worst refund and customer care. Myntra charges the highest platform fee but has the worst customer support and refund policy. They have nonsense delivery agents who randomly keep orders undelivered and when asked for cancellation Myntra delays refunds. It’s a fraudulent practice being done by Myntra recently.",
+   "label": "refund_stuck",
+   "evidence_offered": false
+  },
+  {
+   "review_id": "14960106090",
+   "rating": 1,
+   "input": "Worst costumer care. Bad costumer support",
+   "label": "support_unreachable",
+   "evidence_offered": false
+  },
+  {
+   "review_id": "14960016623",
+   "rating": 1,
+   "input": "Disappointing. I’ve been using Myntra since 2018, and it has always been one of my go-to apps for shopping, especially for clothing. But lately, the shopping experience has become extremely disappointing. A growing number of products are being displayed with AI-generated images instead of actual product photographs. As a customer, I want to see what I’m actually buying the real colour, fabric, texture, fitting, and overall appearance of the product. AI-generated images can be misleading and make it difficult to judge whether a product is worth purchasing. Shopping online already comes with uncertainty, and replacing genuine product photos with AI-generated visuals only makes things worse. I used to confidently shop for almost all my clothing on Myntra, but now I find myself hesitating before purchasing anything. Please prioritise genuine product photographs over AI-generated visuals. If AI images are used, they should be clearly labelled and should never replace actual product images. Myntra, please don’t compromise customer trust for attractive looking product listings. We want to see the actual products we’re paying for, not AI-generated representations. A loyal customer since 2018, genuinely disappointed with the direction the shopping experience is taking.",
+   "label": "not_post_purchase",
+   "evidence_offered": false
+  },
+  {
+   "review_id": "14959818944",
+   "rating": 1,
+   "input": "Very bad service delivery and customer care. Sale orders cancelled one after another Before the sale, most of my orders reached my doorstep. But I ordered 5-6 products in the sale and haven't received a single one. The orders reach my location, but they are never marked out for delivery. I get no call and no message, and then they are cancelled. This keeps happening, almost daily. I've been contacting customer care every day. They only say sorry and raise a complaint, and nothing changes. Now the prices have gone up, so I can't even reorder at the same price. I feel cheated. Myntra, please look into this, deliver what customers order, or honour the sale price for orders cancelled without reason.",
+   "label": "delivery_failed",
+   "evidence_offered": false
+  },
+  {
+   "review_id": "14959682702",
+   "rating": 1,
+   "input": "Sellers aren’t loyal. I have recently ordered 5-6 pair of Skechers and crocs The service was totally disappointing and also the sizes were changed and the exchange or return is taking forever time",
+   "label": "return_pickup_failed",
+   "evidence_offered": false
+  },
+  {
+   "review_id": "14959618516",
+   "rating": 1,
+   "input": "Worst application. Worst application with zero customer support option.",
+   "label": "support_unreachable",
+   "evidence_offered": false
+  },
+  {
+   "review_id": "14959607651",
+   "rating": 1,
+   "input": "Recent product was not good as length was 40 inch instead of 45 inch as in offer. Not reasonable",
+   "label": "wrong_or_not_as_shown",
+   "evidence_offered": false
+  },
+  {
+   "review_id": "14959475971",
+   "rating": 1,
+   "input": "Useless application. Hi everyone, This app is extremely disappointing. I ordered a dress for my special event, but they never delivered my parcel. To make matters worse, they cancelled my order without even informing me. I had to face unnecessary stress and disappointment because of their poor service. I would advise everyone to think twice before using this app. I personally do not recommend it.",
+   "label": "delivery_failed",
+   "evidence_offered": false
+  },
+  {
+   "review_id": "14958942757",
+   "rating": 1,
+   "input": "No good. Not good quality product, and product image and real quality me bahot difference hai",
+   "label": "wrong_or_not_as_shown",
+   "evidence_offered": false
+  },
+  {
+   "review_id": "14958050060",
+   "rating": 1,
+   "input": "Order was not delivered but shown delivered and no assistance from myntra also into the issue. I ordered an item on 24 Dec 26 and it was shown delivered but it never reached to me. I complained to customer service but they told that since it is showing delivered we cant do anything. I had already told them that I have call recording of their delivery agent claiming the order was cancelled by myntra and now he has take the order along with him to his home. But still no effort from myntra to even investigate into the issue even though i provided them with proofs. Money was lost it was poor experience. They dont take the responsibility.",
+   "label": "delivery_failed",
+   "evidence_offered": true
+  },
+  {
+   "review_id": "14957748632",
+   "rating": 1,
+   "input": "Disappointed. Worst one to use ,cancels your orders without asking you. Never delivers on time as per the date . I have order so many time thinking it must be changed know but no its the same . Upsetting every-time I have ordered . Also the refund details say the refund is successful but I don’t get any notification from the bank .i have went to a lot now every single time it has disappointed me so bad that I’m no longer keep this app anymore",
+   "label": "delivery_failed",
+   "evidence_offered": false
+  },
+  {
+   "review_id": "14956917813",
+   "rating": 3,
+   "input": "Averagely ok.. Many items on grand sale days come with many returns n wrong sizes and totally different products.. overall ok",
+   "label": "wrong_or_not_as_shown",
+   "evidence_offered": false
+  },
+  {
+   "review_id": "14956800463",
+   "rating": 1,
+   "input": "Worst shopping app. Worst app ever No refund on products Worst costumer service Worst worst worst",
+   "label": "refund_stuck",
+   "evidence_offered": false
+  },
+  {
+   "review_id": "14956726407",
+   "rating": 1,
+   "input": "Videos autoplay which stops music. Every time I scroll past a product video, it starts playing on its own and stops whatever music I'm listening to. Shopping with music on has become impossible, and it's really irritating. Please make videos play muted without taking over the phone's audio, or add a setting to turn autoplay off. Until then, one star.",
+   "label": "not_post_purchase",
+   "evidence_offered": false
+  },
+  {
+   "review_id": "14956455216",
+   "rating": 1,
+   "input": "No refund. Very bad. I would have give negative if it allows. Very poor customer care service and refund policy. They do fraud and they don’t return your money if you have order 2-3 orders together. I have faced issue where they are not refunding 5400 rupees with false claim. Very bad experience. Never recommend Take your own risk There customer care is also worthless and only repeat same msg wait for 24 hrs everyday. They have guts for 30 days they can say the same thing. Even without solving issue they close help centre saying issue is resolved. Be aware They even don’t deliver the product and say product is delivered and will not refund your money.",
+   "label": "refund_stuck",
+   "evidence_offered": false
+  },
+  {
+   "review_id": "14955917080",
+   "rating": 1,
+   "input": "Login issue. I’ve been trying to login since 15 days, but it’s bring the pop up of account is deactivated due to security reason, and after placing the call request it’s not connecting at all. I’ve updated the app 2-3 times. They need much work on customer services experience also, you are very behind boy other apps, which uses AI, and resolve most of the issue quickly.",
+   "label": "not_post_purchase",
+   "evidence_offered": false
+  },
+  {
+   "review_id": "14955732730",
+   "rating": 1,
+   "input": "Worst service. Please don’t order the product in Myntra because of personal experience size exchange also we need to get approval customer care service and customer care people will not response and if response also they will tell robot answer like what ever we are asking same answer only giving not support to the customer worst experience and worst service",
+   "label": "return_pickup_failed",
+   "evidence_offered": false
+  },
+  {
+   "review_id": "14955666958",
+   "rating": 1,
+   "input": "Worst delivery app and useless customer support. Myntra delivery service and customer support are absolutely terrible. Order gets repeatedly and source out for delivery followed by delivery attempt failed without any attempt. Calling the delivery executive doesn’t equal useless, just a blank screen and have written in the corner and no way to raise a complaint, this is happened me twice.",
+   "label": "delivery_failed",
+   "evidence_offered": false
+  },
+  {
+   "review_id": "14955589957",
+   "rating": 1,
+   "input": "Support. No support given by the company",
+   "label": "support_unreachable",
+   "evidence_offered": false
+  },
+  {
+   "review_id": "14955489245",
+   "rating": 1,
+   "input": "Don’t use. @myntra शर्म करो! 2 जींस ऑर्डर की थी, पार्सल में पुरानी घिसी हुई टी-शर्ट निकली। मेरे पास CCTV फुटेज और टाइम-लोकेशन वाली फोटो सबूत में हैं, फिर भी तुमने बिना सबूत देखे क्लेम रिजेक्ट किया और आज फोन पर साफ मना कर दिया कि रिफंड नहीं मिलेगा।",
+   "label": "wrong_or_not_as_shown",
+   "evidence_offered": true
+  },
+  {
+   "review_id": "14955328890",
+   "rating": 1,
+   "input": "AI slop. Too many AI reviews, unable to trust anything on the platform. It’s a gamble.",
+   "label": "not_post_purchase",
+   "evidence_offered": false
+  },
+  {
+   "review_id": "14953832843",
+   "rating": 1,
+   "input": "Sending incorrect products ,worst experience ever. Recently ordered an item, first of all i have received a diff product and i have to go through so much issues dealing with costumer agent’s bcz the app itself have so much bugs and its like a loophole that u cannot chat with an agent or upload the images of the product, they have workaround but that only works when the issue id is open..,so much so that we have to go through just for a return…after all of this the delivery agents cancel the return or fail the quality we have to deal with agents again..uninstalling myntra never ordering from it again..",
+   "label": "wrong_or_not_as_shown",
+   "evidence_offered": false
+  },
+  {
+   "review_id": "14953466078",
+   "rating": 1,
+   "input": "Order. How to gift wrap",
+   "label": "not_post_purchase",
+   "evidence_offered": false
+  },
+  {
+   "review_id": "14952799188",
+   "rating": 1,
+   "input": "WORST SERVICE. Such a worst service. Never delivers order on time. Atleast they never update the delivery date. Everyday you open it shows out for delivery. Never ever order in myntra",
+   "label": "delivery_failed",
+   "evidence_offered": false
+  },
+  {
+   "review_id": "14952573884",
+   "rating": 1,
+   "input": "Fake product received. I had ordered a french connection automatic watch, but totally received the local product, not a single chronograph working, i am a student and put all savings on watch, but this is not what i expected, even executive not helping properly, this is the last order i am ordering from myntra, still expecting for my refund",
+   "label": "wrong_or_not_as_shown",
+   "evidence_offered": false
+  },
+  {
+   "review_id": "14952464788",
+   "rating": 1,
+   "input": "Terrible app. Orders don’t get delivered on time . The exchange and return service is pathetic . My orders are pre paid but not getting delivered the customer service just keep increasing the timeline but no result till today",
+   "label": "delivery_failed",
+   "evidence_offered": false
+  },
+  {
+   "review_id": "14952307216",
+   "rating": 1,
+   "input": "Very Poor Customer Service!. Received a completely wrong bag, but Myntra is not providing any solution. Even after multiple complaints and sharing photo evidence, my return is still on hold. Very disappointing experience. Myntra should take responsibility and issue my refund immediately. Not recommended!",
+   "label": "wrong_or_not_as_shown",
+   "evidence_offered": true
+  },
+  {
+   "review_id": "14952161419",
+   "rating": 1,
+   "input": "30 min delivery. Bad experience, o have been a loyal customer of Myntra but they really ruined my experience o called them too but no solution.",
+   "label": "delivery_failed",
+   "evidence_offered": false
+  },
+  {
+   "review_id": "14952033440",
+   "rating": 1,
+   "input": "Bad customer service. Worst ever customer service",
+   "label": "support_unreachable",
+   "evidence_offered": false
+  },
+  {
+   "review_id": "14951962836",
+   "rating": 1,
+   "input": "Worst service. One of the worst app to ever exist, not at all user friendly, if your parcel is delayed, they’re not giving the number of the concerned person who is going to give parcel and always the delivery is late super late. I will not recommend this app to anyone.",
+   "label": "delivery_failed",
+   "evidence_offered": false
+  },
+  {
+   "review_id": "14951838861",
+   "rating": 2,
+   "input": "Good app  but pray for not to  happen any return item. Yes good app lot of options and fast delivery but be caution if you need to go through any order return issue then even God can’t help this is the worst I requested for return and it is almost half of the month no one came to collect , delay is fine, but they will provide wrong update saying sorry and new date but it won’t happen and eventually you will get frustrated. So keep in mind then buy. Go for other apps if you have🙏",
+   "label": "return_pickup_failed",
+   "evidence_offered": false
+  },
+  {
+   "review_id": "14951733271",
+   "rating": 3,
+   "input": "Nice app. Nice app",
+   "label": "not_post_purchase",
+   "evidence_offered": false
+  }
+ ],
+ "test_set": [
+  {
+   "id": "t01",
+   "input": "Parcel shows delivered since Monday but nothing came to my door. Guard says no courier came.",
+   "expected_label": "delivery_failed",
+   "expected_evidence_offered": false
+  },
+  {
+   "id": "t02",
+   "input": "Ordered shoes size 8, got size 6 of a different brand. I have the unboxing video.",
+   "expected_label": "wrong_or_not_as_shown",
+   "expected_evidence_offered": true
+  },
+  {
+   "id": "t03",
+   "input": "Return was picked up 12 days ago, refund still says processing.",
+   "expected_label": "refund_stuck",
+   "expected_evidence_offered": false
+  },
+  {
+   "id": "t04",
+   "input": "Pickup boy came, saw the tag was cut and refused to take the return.",
+   "expected_label": "return_pickup_failed",
+   "expected_evidence_offered": false
+  },
+  {
+   "id": "t05",
+   "input": "Called customer care 6 times, every call disconnects after the IVR.",
+   "expected_label": "support_unreachable",
+   "expected_evidence_offered": false
+  },
+  {
+   "id": "t06",
+   "input": "App crashes every time I open the wishlist on iOS 18.",
+   "expected_label": "not_post_purchase",
+   "expected_evidence_offered": false
+  },
+  {
+   "id": "t07",
+   "input": "Kurta colour is completely different from the photo, looks faded and used.",
+   "expected_label": "wrong_or_not_as_shown",
+   "expected_evidence_offered": false
+  },
+  {
+   "id": "t08",
+   "input": "Order cancelled by seller one day after I paid by UPI, no reason given.",
+   "expected_label": "delivery_failed",
+   "expected_evidence_offered": false
+  },
+  {
+   "id": "t09",
+   "input": "Bank offer discount was deducted again from my refund as recovery amount.",
+   "expected_label": "refund_stuck",
+   "expected_evidence_offered": false
+  },
+  {
+   "id": "t10",
+   "input": "Exchange requested for bigger size, pickup marked failed but nobody visited.",
+   "expected_label": "return_pickup_failed",
+   "expected_evidence_offered": false
+  },
+  {
+   "id": "t11",
+   "input": "Great prices during the sale, loved the collection.",
+   "expected_label": "not_post_purchase",
+   "expected_evidence_offered": false
+  },
+  {
+   "id": "t12",
+   "input": "Got a torn jacket. Shared 4 photos in chat, still ticket closed saying item was fine.",
+   "expected_label": "wrong_or_not_as_shown",
+   "expected_evidence_offered": true
+  },
+  {
+   "id": "t13",
+   "input": "Delivery date keeps moving, it's been out for delivery for 5 days.",
+   "expected_label": "delivery_failed",
+   "expected_evidence_offered": false
+  },
+  {
+   "id": "t14",
+   "input": "Refund done to Myntra credit instead of my card, I want it in my bank.",
+   "expected_label": "refund_stuck",
+   "expected_evidence_offered": false
+  },
+  {
+   "id": "t15",
+   "input": "Mera order deliver dikha raha hai par mila hi nahi.",
+   "expected_label": "delivery_failed",
+   "expected_evidence_offered": false
+  },
+  {
+   "id": "t16",
+   "input": "Galat product aaya, jeans ki jagah purani t-shirt. Photo bhi bheji.",
+   "expected_label": "wrong_or_not_as_shown",
+   "expected_evidence_offered": true
+  },
+  {
+   "id": "t17",
+   "input": "Return pickup 3 baar reschedule hua, koi nahi aaya.",
+   "expected_label": "return_pickup_failed",
+   "expected_evidence_offered": false
+  },
+  {
+   "id": "t18",
+   "input": "Chat bot keeps repeating the same answer and never connects to an agent.",
+   "expected_label": "support_unreachable",
+   "expected_evidence_offered": false
+  },
+  {
+   "id": "t19",
+   "input": "Search results show irrelevant items, filters don't work.",
+   "expected_label": "not_post_purchase",
+   "expected_evidence_offered": false
+  },
+  {
+   "id": "t20",
+   "input": "Box was sealed but inside was an empty packet. I have CCTV of the delivery.",
+   "expected_label": "wrong_or_not_as_shown",
+   "expected_evidence_offered": true
+  },
+  {
+   "id": "t21",
+   "input": "Return approved, item picked, but refund amount is Rs 300 less than I paid.",
+   "expected_label": "refund_stuck",
+   "expected_evidence_offered": false
+  },
+  {
+   "id": "t22",
+   "input": "They refused my return saying the product is non-returnable, but the page said 14-day return.",
+   "expected_label": "return_pickup_failed",
+   "expected_evidence_offered": false
+  },
+  {
+   "id": "t23",
+   "input": "Can't log in, OTP never arrives.",
+   "expected_label": "not_post_purchase",
+   "expected_evidence_offered": false
+  },
+  {
+   "id": "t24",
+   "input": "Courier asked me to collect the parcel from the hub 10 km away, then marked it undeliverable.",
+   "expected_label": "delivery_failed",
+   "expected_evidence_offered": false
+  },
+  {
+   "id": "t25",
+   "input": "Watch received is a fake copy, the brand logo is misspelled. Have the invoice and photos.",
+   "expected_label": "wrong_or_not_as_shown",
+   "expected_evidence_offered": true
+  },
+  {
+   "id": "t26",
+   "input": "No phone number anywhere in the app to talk to a human.",
+   "expected_label": "support_unreachable",
+   "expected_evidence_offered": false
+  },
+  {
+   "id": "t27",
+   "input": "Refund was promised in 7 days, it is day 21 and the bank has nothing.",
+   "expected_label": "refund_stuck",
+   "expected_evidence_offered": false
+  },
+  {
+   "id": "t28",
+   "input": "Return window closed while the pickup was still pending from their side.",
+   "expected_label": "return_pickup_failed",
+   "expected_evidence_offered": false
+  },
+  {
+   "id": "t29",
+   "input": "Too many ads and videos on the home page.",
+   "expected_label": "not_post_purchase",
+   "expected_evidence_offered": false
+  },
+  {
+   "id": "t30",
+   "input": "Got someone else's order with a different name on the label.",
+   "expected_label": "wrong_or_not_as_shown",
+   "expected_evidence_offered": false
+  }
+ ]
+}

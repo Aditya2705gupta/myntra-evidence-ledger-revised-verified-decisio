@@ -4,30 +4,244 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
-  <title>Evidence Ledger revised: verified decisions for Myntra post-purchase exceptions</title>
+  <title>Evidence Ledger: verified decisions for Myntra post-purchase exceptions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
-    :root { --page: #f0f2f5; --panel: #fff; --text: #1c1e21; --text-2: #65676b; --line: #e4e6eb; --blue: #0866ff; }
+    /* Hub design master (templates/design/tokens.css), accent set to Myntra pink, darkened for AA contrast. */
+    :root {
+      --font: "Assistant", -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      --bg: #f1f4f7; --surface: #fff; --surface-2: #e9eef2; --line: rgba(5, 54, 89, .1); --line-strong: #ccd3db;
+      --text: #0a1317; --text-2: #445564; --text-3: #5f6f7d;
+      --accent: #d4145a; --accent-ink: #fff; --accent-soft: #fde6ee;
+      --pos: #0d7a24; --pos-soft: #dff2e3; --warn: #753f07; --warn-soft: #fbf0d0; --neg: #b3112e; --neg-soft: #fbe5e8;
+      --info: #0057c2; --info-soft: #e3eefc;
+      --today: #a4b0bc; --track: #e1e6eb; --focus: #0064e0;
+      --stage: #0a1317; --on-stage: #fff; --on-stage-2: rgba(255, 255, 255, .64); --stage-line: rgba(255, 255, 255, .14); --stage-accent: #ff7a9b;
+      --shadow-low: 0 1px 1px rgba(0, 0, 0, .1), 0 2px 8px rgba(0, 0, 0, .1);
+      --shadow-med: 0 1px 2px rgba(0, 0, 0, .1), 0 2px 12px rgba(0, 0, 0, .1);
+      --r-inner: 8px; --r-el: 12px; --r-con: 16px;
+      --panel: var(--surface);
+      /* Myntra's own look inside the customer mock: always light */
+      --m-pink: #ff3f6c; --m-ink: #282c3f; --m-ink-2: #696e79; --m-line: #eaeaec; --m-bg: #f5f5f6; --m-btn: #d4145a;
+      --int-bar: #2b3440;
+    }
+    [data-theme="dark"] {
+      --bg: #111112; --surface: #1f1f22; --surface-2: #28292c; --line: rgba(242, 244, 246, .1); --line-strong: #494d53;
+      --text: #dfe2e5; --text-2: #b0b5bb; --text-3: #8f959d;
+      --accent: #f0507f; --accent-ink: #1a0610; --accent-soft: #3a1d26;
+      --pos: #5cc08f; --pos-soft: #16291e; --warn: #f2c00b; --warn-soft: #2e2711; --neg: #ff8a93; --neg-soft: #3a1d20;
+      --info: #6fb0ff; --info-soft: #14243a;
+      --today: #6f747c; --track: #2c2e33; --focus: #3e9efb;
+      --stage: #000; --int-bar: #000;
+      --shadow-low: 0 1px 1px rgba(0, 0, 0, .2), 0 2px 8px rgba(0, 0, 0, .2);
+      --shadow-med: 0 1px 2px rgba(0, 0, 0, .2), 0 2px 12px rgba(0, 0, 0, .2);
+    }
     * { box-sizing: border-box; }
-    body { font: 15px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0; color: var(--text); background: var(--page); }
-    header, main, footer { max-width: 960px; margin: 0 auto; padding: 0 20px; }
-    header { display: flex; align-items: center; gap: 12px; padding-top: 24px; }
-    h1 { font-size: 22px; margin: 0; flex: 1; }
-    .panel { background: var(--panel); border-radius: 8px; box-shadow: 0 1px 2px rgba(0,0,0,.12); padding: 20px; margin: 16px 0; }
-    .btn { border: 0; border-radius: 6px; padding: 8px 12px; font: 600 14px system-ui, sans-serif; background: var(--line); cursor: pointer; }
-    .btn-blue { background: var(--blue); color: #fff; }
-    footer { color: var(--text-2); font-size: 13px; padding-bottom: 32px; }
-    dialog { border: 0; border-radius: 10px; padding: 24px; width: min(440px, calc(100vw - 32px)); max-width: none; box-sizing: border-box; box-shadow: 0 8px 30px rgba(0,0,0,.2); }
-    dialog dt { font-weight: 600; margin-top: 10px; } dialog dd { margin: 2px 0 0; color: var(--text-2); }
-    :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+    [hidden] { display: none !important; }
+    html { -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 15px/22px var(--font); }
+    button, select, input { font: inherit; color: inherit; }
+    :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+    .num, td.n, th.n { font-variant-numeric: tabular-nums; text-align: right; }
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 0 32px; }
+    a { color: var(--info); }
+    svg.i { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+    .topbar { background: var(--surface); border-bottom: 1px solid var(--line); }
+    .topbar .wrap { display: flex; align-items: center; gap: 12px; min-height: 60px; flex-wrap: wrap; padding-top: 8px; padding-bottom: 8px; }
+    .mark { width: 24px; height: 24px; border-radius: 6px; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; flex: none; }
+    .topbar h1 { font-size: 18px; line-height: 24px; font-weight: 700; margin: 0; }
+    .topbar .sub { color: var(--text-2); font-size: 13px; padding-left: 12px; border-left: 1px solid var(--line-strong); }
+    .topbar .actions { margin-left: auto; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .btn { border: 1px solid var(--line-strong); background: var(--surface); border-radius: var(--r-inner); height: 36px; padding: 0 16px; cursor: pointer; font-size: 15px; font-weight: 600; }
+    .btn:hover { background: var(--surface-2); }
+    .btn-accent { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+    .btn-accent:hover { background: var(--accent); filter: brightness(1.06); }
+    .switch { position: relative; width: 32px; height: 18px; border-radius: 9px; border: 0; padding: 0; background: var(--line-strong); cursor: pointer; flex: none; }
+    .switch .knob { position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, .2); transition: transform .175s cubic-bezier(.24, 1, .4, 1); }
+    .switch[aria-checked="true"] { background: var(--accent); }
+    .switch[aria-checked="true"] .knob { transform: translateX(14px); }
+    .theme { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--text-2); }
+
+    .stage { background: var(--stage); color: var(--on-stage); }
+    .stage .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 620px); gap: 48px; align-items: center; padding-top: 56px; padding-bottom: 56px; }
+    .kicker { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 20px; padding: 4px 12px; border: 1px solid var(--stage-line); border-radius: 99px; font-size: 13px; color: var(--on-stage-2); }
+    .kicker::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--stage-accent); }
+    .headline { font-size: 42px; line-height: 50px; font-weight: 400; letter-spacing: -.02em; margin: 0 0 24px; max-width: 560px; }
+    .stat { display: flex; align-items: center; gap: 14px; margin: 0; }
+    .stat b { font-size: 46px; line-height: 52px; font-weight: 400; color: var(--stage-accent); font-variant-numeric: tabular-nums; }
+    .stat span { font-size: 15px; font-weight: 600; }
+    .stat small { display: block; font-size: 13px; color: var(--on-stage-2); font-weight: 400; }
+    .story { background: var(--surface); color: var(--text); border-radius: var(--r-con); box-shadow: var(--shadow-med); padding: 20px 24px; display: grid; gap: 16px; }
+    .flow-row { display: grid; grid-template-columns: 52px 1fr; gap: 8px; align-items: start; }
+    .flow-row + .flow-row { border-top: 1px solid var(--line); padding-top: 16px; }
+    .flow-label { font-size: 13px; font-weight: 700; color: var(--text-2); padding-top: 2px; }
+    .flow-label.fix { color: var(--pos); }
+    .flow { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; row-gap: 12px; }
+    .flow li { position: relative; padding: 30px 10px 0 0; font-size: 13px; line-height: 16px; font-weight: 600; flex: 1 1 0; min-width: 84px; max-width: 140px; }
+    .flow li::before { content: ""; position: absolute; top: 0; left: 0; width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid var(--line-strong); background: var(--surface); z-index: 1; }
+    .flow li::after { content: ""; position: absolute; top: 11px; left: 30px; right: 6px; height: 2px; background: var(--line-strong); }
+    .flow li:last-child::after { display: none; }
+    .flow li.bad { color: var(--neg); } .flow li.bad::before { border-color: var(--neg); background: var(--neg-soft); }
+    .flow li.new::before { background: var(--text); border-color: var(--text); }
+    .flow li.good { color: var(--pos); } .flow li.good::before { background: var(--pos); border-color: var(--pos); }
+    .flow-note { margin: 0 0 0 60px; font-size: 13px; color: var(--text-2); }
+
+    .switchbar { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; padding: 28px 0 20px; }
+    .viewswitch { display: inline-flex; align-items: center; gap: 10px; font-size: 15px; background: var(--surface); border: 1px solid var(--line); border-radius: 99px; padding: 6px 14px; }
+    .viewswitch .side { color: var(--text-2); cursor: pointer; }
+    .viewswitch .side.on { color: var(--text); font-weight: 700; }
+    .live { margin: 0; font-size: 14px; color: var(--text-2); display: flex; align-items: center; gap: 8px; }
+    .live::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--pos); }
+    .tag { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--text-2); margin: 0 0 10px; }
+
+    /* customer view */
+    .cust { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 24px; align-items: start; padding-bottom: 48px; }
+    .browser { background: var(--m-bg); border: 1px solid var(--line-strong); border-radius: var(--r-el); overflow: hidden; box-shadow: var(--shadow-low); color: var(--m-ink); }
+    .chrome { display: flex; align-items: center; gap: 10px; background: #e9ebee; padding: 8px 12px; border-bottom: 1px solid #d5d8dc; }
+    .chrome .dots { display: flex; gap: 6px; } .chrome .dots i { width: 10px; height: 10px; border-radius: 50%; background: #c4c8cd; }
+    .chrome .url { flex: 1; min-width: 0; background: #fff; border-radius: 6px; padding: 2px 10px; font-size: 13px; color: #555b66; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .mhead { display: flex; align-items: center; gap: 16px; background: #fff; padding: 10px 20px; border-bottom: 1px solid var(--m-line); box-shadow: 0 2px 4px rgba(40, 44, 63, .05); }
+    .mhead img { width: 40px; height: auto; display: block; }
+    .mhead nav { display: flex; gap: 18px; font-size: 14px; font-weight: 700; color: var(--m-ink); }
+    .mhead .acct { margin-left: auto; font-size: 13px; color: var(--m-ink-2); font-weight: 600; }
+    .mbody { padding: 20px; display: grid; gap: 14px; }
+    .crumb { font-size: 13px; color: var(--m-ink-2); }
+    .crumb b { color: var(--m-ink); }
+    .cases { display: flex; gap: 8px; flex-wrap: wrap; }
+    .case { border: 1px solid #d4d5d9; background: #fff; border-radius: 99px; padding: 6px 14px; font-size: 14px; font-weight: 600; cursor: pointer; color: var(--m-ink); }
+    .case[aria-selected="true"] { border-color: var(--m-pink); color: var(--m-btn); background: #fff4f7; }
+    .mcard { background: #fff; border: 1px solid var(--m-line); border-radius: 4px; padding: 16px; }
+    .item { display: flex; gap: 14px; align-items: center; }
+    .thumb { width: 54px; height: 68px; border-radius: 4px; background: #f0e6ea; display: grid; place-items: center; color: var(--m-ink-2); flex: none; }
+    .item h3 { margin: 0; font-size: 16px; line-height: 20px; } .item p { margin: 2px 0 0; font-size: 14px; color: var(--m-ink-2); }
+    .seg { display: inline-flex; border: 1px solid #d4d5d9; border-radius: 4px; overflow: hidden; background: #fff; }
+    .seg button { border: 0; background: none; padding: 6px 12px; font-size: 13px; font-weight: 600; cursor: pointer; color: var(--m-ink-2); }
+    .seg button[aria-selected="true"] { background: var(--m-ink); color: #fff; }
+    .rhead { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+    .rhead h2 { margin: 0; font-size: 18px; line-height: 24px; }
+    .rhead p { margin: 2px 0 0; font-size: 14px; color: var(--m-ink-2); }
+    .badge { display: inline-flex; align-items: center; gap: 6px; border-radius: 99px; padding: 2px 10px; font-size: 13px; font-weight: 700; white-space: nowrap; }
+    .b-incomplete { background: #fbf0d0; color: #753f07; } .b-conflicting { background: #fbe5e8; color: #b3112e; }
+    .b-verified_customer, .b-done { background: #dff2e3; color: #0d7a24; } .b-verified_adverse, .b-suspected { background: #e9eef2; color: #2b3440; }
+    .b-protected, .b-waiting { background: #e3eefc; color: #0057c2; }
+    .ev { list-style: none; margin: 12px 0 0; padding: 0; border-top: 1px solid var(--m-line); }
+    .ev li { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--m-line); font-size: 14px; }
+    .ev .what { font-weight: 600; } .ev .says { display: block; font-weight: 400; color: var(--m-ink-2); font-size: 13px; line-height: 18px; }
+    .ev .ok { color: #0d7a24; } .ev .against { color: #2b3440; } .ev .miss { color: #9aa0a8; }
+    .ev li.added { background: #fff8fa; }
+    .rel { display: inline-flex; gap: 2px; align-items: flex-end; } .rel i { width: 4px; background: #d4d5d9; border-radius: 1px; }
+    .rel i:nth-child(1) { height: 6px; } .rel i:nth-child(2) { height: 10px; } .rel i:nth-child(3) { height: 14px; }
+    .rel i.on { background: var(--m-ink); }
+    .next { display: grid; gap: 8px; margin-top: 14px; }
+    .nrow { display: grid; grid-template-columns: 16px minmax(0, 1fr) auto; align-items: center; gap: 10px; font-size: 14px; }
+    .nrow > svg { align-self: start; margin-top: 3px; }
+    .nrow b { font-weight: 700; }
+    .acts { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; align-items: center; }
+    .mbtn { border: 1px solid #d4d5d9; background: #fff; color: var(--m-ink); border-radius: 4px; padding: 8px 16px; font-size: 14px; font-weight: 700; cursor: pointer; }
+    .mbtn.primary { background: var(--m-btn); border-color: var(--m-btn); color: #fff; }
+    .mbtn:disabled { opacity: .6; cursor: default; }
+    .mlink { background: none; border: 0; color: var(--m-btn); font-weight: 700; font-size: 14px; cursor: pointer; padding: 8px 4px; }
+    .toast { margin-top: 10px; font-size: 13px; color: var(--m-ink-2); }
+    .alert { display: flex; gap: 12px; align-items: flex-start; border-radius: 4px; padding: 12px; background: #fdecee; color: #8c0f26; }
+    .alert h2 { margin: 0; font-size: 16px; } .alert p { margin: 2px 0 0; font-size: 14px; color: #5a1a26; }
+    .fakebtn { display: inline-block; border: 1px solid #d4d5d9; border-radius: 4px; padding: 8px 16px; font-size: 14px; font-weight: 700; color: var(--m-ink); background: #fff; }
+    .illus { font-size: 13px; color: var(--m-ink-2); margin: 10px 0 0; }
+    .privacy { font-size: 13px; color: var(--m-ink-2); }
+    @media (prefers-reduced-motion: no-preference) { .pulse { animation: pulse 1.6s ease-in-out infinite; } }
+    @keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(212, 20, 90, .45); } 50% { box-shadow: 0 0 0 6px rgba(212, 20, 90, 0); } }
+
+    .side-col { display: grid; gap: 16px; }
+    .box { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-el); padding: 16px; }
+    .box h3 { margin: 0 0 6px; font-size: 13px; font-weight: 700; color: var(--info); }
+    .box p { margin: 0; font-size: 15px; font-weight: 600; }
+    .legend { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 14px; }
+    .legend li { display: grid; grid-template-columns: 128px 1fr; gap: 8px; align-items: start; }
+    .legend span:last-child { color: var(--text-2); font-size: 13px; line-height: 18px; }
+
+    /* team view */
+    .team { display: grid; gap: 20px; padding-bottom: 56px; }
+    .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-el); overflow: hidden; }
+    .panel > h2 { margin: 0; background: var(--int-bar); color: #fff; font-size: 14px; font-weight: 600; padding: 8px 16px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .panel > h2 small { font-weight: 400; color: rgba(255, 255, 255, .72); font-size: 13px; }
+    .pbody { padding: 16px; }
+    .note { font-size: 13px; color: var(--text-2); margin: 0 0 12px; }
+    .controls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .controls label { display: grid; gap: 4px; font-size: 14px; font-weight: 600; }
+    .controls output { font-weight: 700; color: var(--text); }
+    select { height: 36px; border: 1px solid var(--line-strong); border-radius: var(--r-inner); background: var(--surface); padding: 0 10px; max-width: 100%; }
+    input[type="range"] { width: 100%; accent-color: var(--accent); }
+    .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .kpi { border: 1px solid var(--line); border-radius: var(--r-inner); padding: 12px; }
+    .kpi .k { font-size: 13px; color: var(--text-2); font-weight: 600; line-height: 18px; min-height: 36px; }
+    .kpi .v { font-size: 28px; line-height: 34px; font-variant-numeric: tabular-nums; margin-top: 4px; }
+    .kpi .v s { color: var(--text-3); font-size: 20px; text-decoration: none; }
+    .kpi .d { font-size: 13px; color: var(--text-2); line-height: 18px; }
+    .kpi.guard .v { color: var(--warn); }
+    .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .mix { display: grid; gap: 10px; }
+    .mixrow { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 10px; align-items: center; font-size: 14px; }
+    .bar { display: flex; height: 22px; border-radius: 4px; overflow: hidden; background: var(--track); }
+    .bar i { display: block; height: 100%; }
+    .s-verified_adverse { background: #2b3440; } .s-verified_customer { background: #0d7a24; } .s-incomplete { background: #e9af08; }
+    .s-conflicting { background: #e3193b; } .s-suspected { background: #8f9aa6; }
+    .keys { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; color: var(--text-2); margin-top: 10px; }
+    .keys span { display: inline-flex; align-items: center; gap: 6px; } .keys i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+    .tw { overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; font-size: 14px; }
+    th, td { padding: 7px 8px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+    th { font-size: 13px; color: var(--text-2); font-weight: 600; }
+    .ci { position: relative; width: 110px; height: 10px; background: var(--track); border-radius: 5px; display: inline-block; vertical-align: middle; }
+    .ci i { position: absolute; top: 0; height: 10px; background: var(--today); border-radius: 5px; }
+    .ci b { position: absolute; top: -2px; width: 3px; height: 14px; background: var(--text); border-radius: 1px; }
+    .floor { font-size: 12px; color: var(--warn); background: var(--warn-soft); border-radius: 99px; padding: 1px 8px; font-weight: 600; }
+    .row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 10px; }
+    .row label { font-size: 14px; font-weight: 600; display: flex; gap: 8px; align-items: center; }
+    svg.chart { width: 100%; height: auto; display: block; }
+    svg.chart text { font: 12px var(--font); fill: var(--text-2); }
+    .verify ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: 14px; }
+    .verify { border: 2px solid var(--line-strong); }
+    .updated { font-size: 13px; color: var(--text-2); }
+
+    dialog { border: 0; border-radius: var(--r-el); padding: 24px; width: min(460px, calc(100vw - 32px)); max-width: none; background: var(--surface); color: var(--text); box-shadow: 0 2px 2px rgba(0,0,0,.1), 0 8px 24px rgba(0,0,0,.1); }
+    dialog dt { font-weight: 700; margin-top: 10px; } dialog dd { margin: 2px 0 0; color: var(--text-2); }
+
+    @media (max-width: 1000px) {
+      .stage .wrap { grid-template-columns: 1fr; gap: 28px; padding-top: 36px; padding-bottom: 36px; }
+      .cust { grid-template-columns: 1fr; }
+      .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid2 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .wrap { padding: 0 14px; }
+      .headline { font-size: 29px; line-height: 36px; }
+      .stat b { font-size: 36px; line-height: 42px; }
+      .topbar .sub { display: none; }
+      .story { padding: 16px; }
+      .flow-row { grid-template-columns: 1fr; }
+      .flow-note { margin: 0; }
+      .flow li { min-width: 0; font-size: 12px; padding-right: 4px; }
+      .flow li::after { left: 28px; right: 2px; }
+      .nrow { grid-template-columns: 16px minmax(0, 1fr); }
+      .nrow .badge { grid-column: 2; justify-self: start; }
+      .mhead nav { display: none; }
+      .mbody { padding: 12px; }
+      .controls { grid-template-columns: 1fr; }
+      .kpis { grid-template-columns: 1fr; }
+      .kpi .k { min-height: 0; }
+      .legend li { grid-template-columns: 1fr; gap: 2px; }
+    }
   </style>
   <script>
+    // theme first, so the page doesn't flash
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
     // Live site only (*.vercel.app): the data comes from /api/data and usage goes to PostHog. Locally and in
     // ./check.sh the same numbers come from data.json and nothing is tracked.
     const live = location.hostname.endsWith(".vercel.app");
-    // loadData() → {fetched_at, views: {name: rows}}. Data projects show fetched_at as "Data last updated".
     window.loadData = () => (live ? fetch("/api/data").then((r) => (r.ok ? r.json() : Promise.reject())) : Promise.reject())
       .catch(() => fetch("data.json").then((r) => r.json()));
-    // track("step_done", {step: "..."}): events are screen_viewed, step_done and feature_used.
     window.track = () => {};
     if (live && "phc_tyJh4sL4Merm9C9ewi76XCGo4HarQcCXthbJfKyQY4tc".startsWith("phc_")) {
       const s = document.createElement("script");
@@ -43,41 +257,492 @@
   </script>
 </head>
 <body>
-  <header>
-    <h1>Evidence Ledger revised: verified decisions for Myntra post-purchase exceptions</h1>
-    <button class="btn" id="about">About</button>
-    <button class="btn btn-blue" id="g-start">Guide me</button>
+  <header class="topbar">
+    <div class="wrap">
+      <span class="mark" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4"/><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></span>
+      <h1>Evidence Ledger</h1>
+      <span class="sub">Post-purchase exceptions, independent project</span>
+      <div class="actions">
+        <span class="theme"><button class="switch" id="theme" role="switch" aria-checked="false" aria-label="Dark theme"><span class="knob"></span></button>Dark theme</span>
+        <button class="btn" id="about">About</button>
+        <button class="btn btn-accent" id="g-start">Guide me</button>
+      </div>
+    </div>
   </header>
-  <main>
-    <section class="panel" id="app">
-      <!-- The prototype: one screen, real inputs that recompute results from the data in this folder. -->
+
+  <section class="stage">
+    <div class="wrap">
+      <div>
+        <p class="kicker">Myntra post-purchase: pickup, QC, wrong item</p>
+        <p class="headline">Shoppers lose disputes on evidence nobody checked</p>
+        <p class="stat"><b id="h-num">–</b><span>of adverse decisions stood on incomplete or conflicting evidence<small id="h-sub">synthetic sample of disputed exceptions</small></span></p>
+      </div>
+      <div class="story" aria-label="Today and the fix">
+        <div class="flow-row">
+          <span class="flow-label">Today</span>
+          <ol class="flow">
+            <li>Return raised</li>
+            <li>Courier code: "not available"</li>
+            <li class="bad">Closed against shopper</li>
+            <li class="bad">Window expires</li>
+            <li class="bad">Repeat contacts</li>
+          </ol>
+        </div>
+        <div class="flow-row">
+          <span class="flow-label fix">Fix</span>
+          <ol class="flow">
+            <li>Return raised</li>
+            <li class="new">Evidence checked</li>
+            <li class="new">Missing or conflicting: verify first</li>
+            <li class="new">Window protected</li>
+            <li class="good">Decision on evidence</li>
+          </ol>
+        </div>
+        <p class="flow-note">No conclusive evidence, no irreversible adverse decision without verification.</p>
+      </div>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <div class="switchbar">
+      <div class="viewswitch">
+        <span class="side on" id="lbl-cust">Customer view</span>
+        <button class="switch" id="viewtoggle" role="switch" aria-checked="false" aria-label="Show the Myntra team view"><span class="knob"></span></button>
+        <span class="side" id="lbl-team">Myntra team view</span>
+      </div>
+      <p class="live">Live prototype</p>
+    </div>
+
+    <!-- CUSTOMER VIEW: the order page on myntra.com (the web account is the surface observed on 30 Dec 2026) -->
+    <section id="customer" class="cust" aria-label="Customer view">
+      <div>
+        <p class="tag">Customer view: order details on myntra.com, with the evidence receipt</p>
+        <div class="browser">
+          <div class="chrome" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="url" id="url">myntra.com/my/orders</span></div>
+          <div class="mhead">
+            <img src="logo.png" alt="Myntra">
+            <nav aria-hidden="true"><span>Men</span><span>Women</span><span>Kids</span><span>Home</span><span>Beauty</span></nav>
+            <span class="acct">Orders</span>
+          </div>
+          <div class="mbody">
+            <div class="crumb">My orders / <b id="crumb">Return pickup</b></div>
+            <div class="cases" role="tablist" aria-label="Exception">
+              <button class="case" role="tab" id="tab-pickup_failed" data-k="pickup_failed">Return pickup</button>
+              <button class="case" role="tab" id="tab-qc_rejection" data-k="qc_rejection">QC check</button>
+              <button class="case" role="tab" id="tab-wrong_product" data-k="wrong_product">Wrong item</button>
+            </div>
+            <div class="mcard">
+              <div class="item">
+                <span class="thumb" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" style="width:22px;height:22px"><path d="M20.4 6.6 16 4a4 4 0 0 1-8 0L3.6 6.6a1 1 0 0 0-.5 1.2l1 3a1 1 0 0 0 1.2.6L7 11v9a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-9l1.7.4a1 1 0 0 0 1.2-.6l1-3a1 1 0 0 0-.5-1.2z"/></svg></span>
+                <div><h3 id="item-name">Cotton kurta</h3><p id="item-meta">Return requested</p></div>
+              </div>
+            </div>
+            <div class="seg" role="tablist" aria-label="Screen">
+              <button role="tab" id="scr-fix" data-s="fix">With evidence receipt</button>
+              <button role="tab" id="scr-today" data-s="today">Today's screen</button>
+            </div>
+            <div class="mcard" id="receipt" aria-live="polite"></div>
+            <p class="privacy">Courier, seller and inspector details are masked. You see the type of record and its time, not personal data.</p>
+          </div>
+        </div>
+      </div>
+      <div class="side-col">
+        <div class="box" aria-live="polite"><h3>How to try it</h3><p id="howto">Tap "Add evidence"</p></div>
+        <div class="box">
+          <p class="tag" style="margin-bottom:10px">Evidence states</p>
+          <ul class="legend">
+            <li><span><span class="badge b-verified_customer">Verified</span></span><span>Two or more signals agree. The decision can go ahead.</span></li>
+            <li><span><span class="badge b-incomplete">Incomplete</span></span><span>A signal is missing. Retry or re-inspect, window protected.</span></li>
+            <li><span><span class="badge b-conflicting">Conflicting</span></span><span>Strong signals disagree. Outcome frozen, a person reviews.</span></li>
+            <li><span><span class="badge b-suspected">Suspected</span></span><span>Possible tampering. More checks and a second reviewer, no penalty on suspicion.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- TEAM VIEW -->
+    <section id="team" class="team" aria-label="Myntra team view" hidden>
+      <p class="tag" style="margin:0">Myntra team view: post-purchase evidence console (internal)</p>
+      <div class="panel">
+        <h2>Today vs the Evidence Ledger <small id="t-updated">Data last updated –</small></h2>
+        <div class="pbody">
+          <p class="note" id="synth-note">Synthetic: disputed exceptions, Sep to Dec 2026. Signal weights follow the brief; today's rule and the investigation accuracy are assumptions. Results are a synthetic scenario, not Myntra's performance.</p>
+          <div class="controls">
+            <label for="f-type">Exception
+              <select id="f-type"><option value="all">All three</option><option value="pickup_failed">Return pickup</option><option value="qc_rejection">QC rejection</option><option value="wrong_product">Wrong product</option></select>
+            </label>
+            <label for="f-threshold">Evidence needed to verify: weight <output id="o-threshold">3</output>
+              <input type="range" id="f-threshold" min="3" max="6" step="1" value="3">
+            </label>
+            <label for="f-acc">Investigation accuracy (assumption): <output id="o-acc">90%</output>
+              <input type="range" id="f-acc" min="80" max="95" step="5" value="90">
+            </label>
+          </div>
+          <div class="kpis" style="margin-top:16px" id="kpis"></div>
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div class="panel">
+          <h2>Evidence behind today's adverse decisions <small>at the chosen threshold</small></h2>
+          <div class="pbody"><div class="mix" id="mix"></div><div class="keys" id="keys"></div></div>
+        </div>
+        <div class="panel">
+          <h2>Weekly: wrong-product cases with no conclusive evidence</h2>
+          <div class="pbody">
+            <div class="row"><label for="f-fc">FC <select id="f-fc"></select></label><span class="updated" id="fc-flag"></span></div>
+            <div id="trend"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Where unverified adverse decisions concentrate <small>default rule, 95% Wilson interval</small></h2>
+        <div class="pbody">
+          <div class="row"><label for="f-dim">Break down by <select id="f-dim"><option value="fc">FC</option><option value="courier">Courier</option><option value="hub">QC or pickup hub</option><option value="city">City</option><option value="category">Category</option><option value="seller">Seller (masked)</option></select></label></div>
+          <div class="tw"><table id="drill"></table></div>
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div class="panel">
+          <h2>Days to resolve today, by evidence state</h2>
+          <div class="pbody"><div class="tw"><table id="ageing"></table></div></div>
+        </div>
+        <div class="panel">
+          <h2>QC appeals overturned, by category</h2>
+          <div class="pbody"><div class="tw"><table id="qc"></table></div></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>What shoppers write: 1 and 2 star App Store India reviews <small id="r-updated"></small></h2>
+        <div class="pbody">
+          <p class="note">Live data. A keyword rule counts reviews naming a pickup, QC or wrong-item problem. Mentions are not incidence, and the apps' review windows differ.</p>
+          <div class="tw"><table id="reviews"></table></div>
+        </div>
+      </div>
+
+      <div class="panel verify">
+        <h2>Check the numbers</h2>
+        <div class="pbody">
+          <ul>
+            <li>Headline and evidence mix: <a data-q="adverse_by_evidence" href="https://github.com/Aditya2705gupta/myntra-evidence-ledger-revised-verified-decisio/blob/main/sql/queries.sql#L31-L58">adverse_by_evidence</a>, <a data-q="evidence_state_mix" href="https://github.com/Aditya2705gupta/myntra-evidence-ledger-revised-verified-decisio/blob/main/sql/queries.sql#L8-L29">evidence_state_mix</a></li>
+            <li>Today vs ledger and sliders: <a data-q="ledger_cube" href="https://github.com/Aditya2705gupta/myntra-evidence-ledger-revised-verified-decisio/blob/main/sql/queries.sql#L60-L75">ledger_cube</a>, rule in <a href="https://github.com/Aditya2705gupta/myntra-evidence-ledger-revised-verified-decisio/blob/main/ledger.py">ledger.py</a></li>
+            <li>Repeat contacts and window expiry: <a data-q="contacts_and_expiry" href="https://github.com/Aditya2705gupta/myntra-evidence-ledger-revised-verified-decisio/blob/main/sql/queries.sql#L182-L195">contacts_and_expiry</a></li>
+            <li>Breakdown: <a data-q="drilldown" href="https://github.com/Aditya2705gupta/myntra-evidence-ledger-revised-verified-decisio/blob/main/sql/queries.sql#L77-L109">drilldown</a>; weekly flag: <a data-q="weekly_trend" href="https://github.com/Aditya2705gupta/myntra-evidence-ledger-revised-verified-decisio/blob/main/sql/queries.sql#L111-L136">weekly_trend</a></li>
+            <li>Ageing: <a data-q="ageing" href="https://github.com/Aditya2705gupta/myntra-evidence-ledger-revised-verified-decisio/blob/main/sql/queries.sql#L138-L163">ageing</a>; QC overturn: <a data-q="qc_overturn" href="https://github.com/Aditya2705gupta/myntra-evidence-ledger-revised-verified-decisio/blob/main/sql/queries.sql#L165-L180">qc_overturn</a></li>
+            <li>Receipts in the customer view: <a data-q="sample_receipts" href="https://github.com/Aditya2705gupta/myntra-evidence-ledger-revised-verified-decisio/blob/main/sql/queries.sql#L197-L221">sample_receipts</a>; reviews: <a data-q="review_mentions" href="https://github.com/Aditya2705gupta/myntra-evidence-ledger-revised-verified-decisio/blob/main/sql/queries.sql#L223-L244">review_mentions</a></li>
+            <li>Data: <a href="https://github.com/Aditya2705gupta/myntra-evidence-ledger-revised-verified-decisio/blob/main/data/exceptions.csv">data/exceptions.csv</a> and <a href="https://github.com/Aditya2705gupta/myntra-evidence-ledger-revised-verified-decisio/blob/main/data/evidence_signals.csv">data/evidence_signals.csv</a> (synthetic), <a href="https://github.com/Aditya2705gupta/myntra-evidence-ledger-revised-verified-decisio/blob/main/data/live/reviews.csv">data/live/reviews.csv</a> (live), <a href="https://github.com/Aditya2705gupta/myntra-evidence-ledger-revised-verified-decisio/blob/main/data/claims.csv">data/claims.csv</a> (claim checks)</li>
+          </ul>
+        </div>
+      </div>
     </section>
   </main>
 
   <dialog id="intro" aria-labelledby="intro-title">
-    <h2 id="intro-title" style="margin:0 0 4px;font-size:18px">Evidence Ledger revised: verified decisions for Myntra post-purchase exceptions</h2>
+    <h2 id="intro-title" style="margin:0 0 4px;font-size:20px">Evidence Ledger for Myntra post-purchase exceptions</h2>
     <dl id="intro-body"></dl>
-    <form method="dialog" style="margin-top:16px"><button class="btn btn-blue">Try it</button></form>
+    <form method="dialog" style="margin-top:16px"><button class="btn btn-accent">Try it</button></form>
   </dialog>
+
   <script>
+    const $ = (s) => document.querySelector(s);
+    const fmt = (n) => Math.round(n).toLocaleString("en-IN");
+    const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+    const ICON = {
+      check: '<path d="M20 6 9 17l-5-5"/>',
+      x: '<path d="M18 6 6 18M6 6l12 12"/>',
+      minus: '<path d="M5 12h14"/>',
+      alert: '<circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/>',
+      shield: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',
+      clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+      user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+    };
+    const icon = (n) => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ICON[n]}</svg>`;
+
+    // ---- The rule (same as ledger.py and sql/queries.sql) ----
+    function stateOf(r, T = 3) {
+      if (r.tamper) return "suspected";
+      if (r.adverse_w >= 2 && r.customer_w >= 2) return "conflicting";
+      if (r.adverse_w >= T && r.adverse_2plus && r.customer_w < 2) return "verified_adverse";
+      if (r.customer_w >= T && r.customer_2plus && r.adverse_w < 2) return "verified_customer";
+      return "incomplete";
+    }
+    function simulate(rows, T, R) {
+      const t = { n: 0, adv: 0, advUnver: 0, todayWrong: 0, todayFraud: 0, todayExp: 0, wrong: 0, fraud: 0, inv: 0, reviews: 0, exp: 0 };
+      for (const r of rows) {
+        const s = stateOf(r, T), n = r.n;
+        t.n += n;
+        if (r.today_adverse) { t.adv += n; if (s !== "verified_adverse") t.advUnver += n; if (r.customer_right) t.todayWrong += n; }
+        if (r.fraud && !r.today_adverse) t.todayFraud += n;
+        if (r.window_expired) t.todayExp += n;
+        if (s === "verified_adverse") { if (r.customer_right) t.wrong += n; if (r.window_expired) t.exp += n; }
+        else if (s === "verified_customer") { if (r.fraud) t.fraud += n; }
+        else {
+          t.inv += n; if (s !== "incomplete") t.reviews += n;
+          if (r.customer_right) t.wrong += n * (1 - R);
+          if (r.fraud) t.fraud += n * (1 - R);
+        }
+      }
+      return t;
+    }
+
+    // ---- Customer view: copy for each signal, keyed by what the record says ----
+    const SIG = {
+      item_scan: ["Item scan at pickup", { customer: "Scanned as collected", missing: "No scan recorded" }],
+      call_log: ["Call or message to you", { adverse: "Call logged, not answered", customer: "No call logged", missing: "No call record" }],
+      gps_ping: ["Courier location (coarse)", { adverse: "Courier was near your address", customer: "Courier was not near your address", missing: "No location record" }],
+      disposition_code: ["Courier's status code", { adverse: "Says: customer not available", customer: "Says: picked up", missing: "No status code" }],
+      customer_statement: ["Your statement", { customer: "You say nobody came", missing: "Not given yet" }],
+      qc_checklist: ["Doorstep QC checklist", { adverse: "Marked failed: item looks used", customer: "Marked passed", missing: "No checklist" }],
+      qc_photo: ["QC photo at your door", { adverse: "Photo shows wear", customer: "Photo shows the item unused", missing: "No photo taken" }],
+      tag_identity: ["Tag and item identity check", { adverse: "Tag missing or item differs", customer: "Tag and item match your order", missing: "Not checked" }],
+      inspector_node: ["Inspector and hub", { meta: "Recorded (masked)", missing: "Not recorded" }],
+      customer_photo: ["Your photo", { customer: "Sent by you", missing: "Not sent" }],
+      dispatch_scan: ["Packing scan at dispatch", { adverse: "Says your ordered item was packed", customer: "Shows a different item packed", missing: "No scan" }],
+      packing_weight: ["Parcel weight at dispatch", { adverse: "Weight matches your item", customer: "Weight does not match your item", missing: "Not recorded" }],
+      awb_label: ["Parcel label (AWB)", { meta: "Matches your order", missing: "Not recorded" }],
+      hub_inspection: ["Hub check of the returned item", { adverse: "Item matches what was sent", customer: "Confirms a different item", missing: "Not done yet" }],
+      added: ["Added by you just now", { customer: "Photo of the item and label" }],
+    };
+    const CASE = {
+      pickup_failed: { crumb: "Return pickup", item: "Cotton straight kurta", meta: "Return requested",
+        url: "myntra.com/my/returns", primary: "Confirm new pickup", primaryDone: "New pickup confirmed",
+        title: { incomplete: "Pickup not confirmed yet", conflicting: "Pickup records disagree", verified_customer: "Pickup confirmed for you", verified_adverse: "Pickup attempt verified", suspected: "Extra checks under way" },
+        what: (d) => `On ${d(0)} the courier marked "customer not available". Nothing else confirms this, so it does not count against you.`,
+        next: (d) => [`New pickup on ${d(2)}, 10 am to 2 pm`, `Records checked by ${d(1)}`],
+        today: { h: "Return pickup failed", p: "We will automatically re-attempt soon.", btns: ["Track item", "Cancel return"] } },
+      qc_rejection: { crumb: "QC check", item: "Embroidered ethnic set", meta: "Return declined at doorstep QC",
+        url: "myntra.com/my/returns", primary: "Book re-inspection", primaryDone: "Re-inspection booked",
+        title: { incomplete: "QC result not final", conflicting: "QC records disagree", verified_customer: "QC passed on re-check", verified_adverse: "QC result verified", suspected: "Extra checks under way" },
+        what: (d) => `On ${d(0)} the doorstep check marked the item as used. No QC photo or tag check backs this, so the rejection is not final.`,
+        next: (d) => [`Re-inspection by a different inspector on ${d(2)}`, `Decision by ${d(3)}`],
+        today: { h: "Return declined", p: "Your item did not pass the quality check.", btns: ["Contact us"] } },
+      wrong_product: { crumb: "Wrong item", item: "Leather sling bag", meta: "Wrong item reported",
+        url: "myntra.com/my/orders/help", primary: "Confirm hub check pickup", primaryDone: "Hub check pickup confirmed",
+        title: { incomplete: "Claim needs one more check", conflicting: "Records disagree, a person decides", verified_customer: "Claim verified for you", verified_adverse: "Dispatch verified", suspected: "Extra checks under way" },
+        what: (d) => `On ${d(0)} you reported a wrong item. The packing scan says the ordered item was sent; the parcel weight and your photo say otherwise.`,
+        next: (d) => [`Hub check of the returned item on ${d(2)}`, `A person decides by ${d(3)}`],
+        today: { h: "Issue closed", p: "Our investigation found the correct product was delivered.", btns: ["Help"] } },
+    };
+    const BADGE = { incomplete: "Evidence incomplete", conflicting: "Evidence conflicts", verified_customer: "Verified for you", verified_adverse: "Verified", suspected: "Under extra checks" };
+    const STATE_LINE = { incomplete: "No decision against you until this is checked.", conflicting: "Any decision against you is frozen until a person reviews it.", verified_customer: "Signals agree with you. Refund or replacement goes ahead.", verified_adverse: "Two or more records agree. You can still ask for a review.", suspected: "No penalty on suspicion. A second reviewer checks first." };
+
+    let D = null, receipts = {};
+    let ui = { view: "customer", k: "pickup_failed", screen: "fix", added: {}, done: {}, review: {} };
+    const team = { type: "all", T: 3, R: 0.9, dim: "fc", fc: "FC-DEL-2" };
+
+    function receiptState(k) {
+      const sig = [...receipts[k].signals, ...(ui.added[k] ? [{ signal: "added", weight: 1, present: true, supports: "customer" }] : [])];
+      const on = sig.filter((s) => s.present && s.supports);
+      const side = (x) => on.filter((s) => s.supports === x);
+      const w = (x) => side(x).reduce((a, s) => a + s.weight, 0);
+      return { sig, state: stateOf({ adverse_w: w("adverse"), customer_w: w("customer"), adverse_2plus: side("adverse").length >= 2, customer_2plus: side("customer").length >= 2, tamper: false }) };
+    }
+
+    function renderCustomer() {
+      const k = ui.k, c = CASE[k], r = receipts[k];
+      document.querySelectorAll(".case").forEach((b) => b.setAttribute("aria-selected", b.dataset.k === k));
+      document.querySelectorAll(".seg button").forEach((b) => b.setAttribute("aria-selected", b.dataset.s === ui.screen));
+      $("#crumb").textContent = c.crumb; $("#item-name").textContent = c.item; $("#item-meta").textContent = c.meta; $("#url").textContent = c.url;
+      const base = new Date(r.opened_on + "T00:00:00");
+      const d = (plus) => new Date(base.getTime() + plus * 864e5).toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short" });
+      const el = $("#receipt");
+      if (ui.screen === "today") {
+        el.innerHTML = `<div class="alert">${icon("alert")}<div><h2>${c.today.h}</h2><p>${c.today.p}</p></div></div>
+          <div class="acts">${c.today.btns.map((b) => `<span class="fakebtn">${b}</span>`).join("")}</div>
+          <p class="illus">Illustrative: based on customer-reported screens and public posts (Jul to Dec 2026), not observed in the app. No evidence, next step or date is shown.</p>`;
+      } else {
+        const { sig, state } = receiptState(k);
+        const rows = sig.filter((s) => SIG[s.signal]).map((s) => {
+          const [name, says] = SIG[s.signal];
+          const key = !s.present ? "missing" : (s.supports || "meta");
+          const cls = !s.present ? "miss" : s.supports === "customer" ? "ok" : "against";
+          const ic = !s.present ? "minus" : s.supports === "adverse" ? "x" : "check";
+          const bars = [1, 2, 3].map((i) => `<i class="${i <= s.weight ? "on" : ""}"></i>`).join("");
+          return `<li class="${s.signal === "added" ? "added" : ""}"><span class="${cls}">${icon(ic)}</span><span class="what">${name}<span class="says">${says[key] || ""}</span></span><span class="rel" title="Reliability" aria-label="Reliability ${s.weight} of 3">${bars}</span></li>`;
+        }).join("");
+        const [n1, n2] = c.next(d);
+        const done = ui.done[k], rev = ui.review[k];
+        el.innerHTML = `<div class="rhead"><div><h2>${c.title[state]}</h2><p>${STATE_LINE[state]}</p></div><span class="badge b-${state}">${BADGE[state]}</span></div>
+          <p style="margin:10px 0 0;font-size:14px">${c.what(d)}</p>
+          <ul class="ev" aria-label="Evidence">${rows}</ul>
+          <div class="next">
+            <div class="nrow">${icon("clock")}<span><b>Next step:</b> ${done ? c.primaryDone + ": " + n1.replace(/^.* on /, "") : n1} <span class="badge b-waiting">Proposed date</span></span></div>
+            <div class="nrow">${icon("clock")}<span>${n2}</span></div>
+            <div class="nrow">${icon("shield")}<span><b>Return window:</b> paused from ${d(0)} until a verified decision</span><span class="badge b-protected">Protected</span></div>
+            ${rev ? `<div class="nrow">${icon("user")}<span><b>Human review requested.</b> A person decides by ${d(3)}.</span><span class="badge b-done">Requested</span></div>` : ""}
+          </div>
+          <div class="acts">
+            <button class="mbtn primary" id="act-primary" ${done ? "disabled" : ""}>${done ? c.primaryDone : c.primary}</button>
+            <button class="mbtn" id="act-add" ${ui.added[k] ? "disabled" : ""}>${ui.added[k] ? "Evidence added" : "Add evidence"}</button>
+            <button class="mlink" id="act-review" ${rev ? "disabled" : ""}>${rev ? "Review requested" : "Ask for a human review"}</button>
+          </div>
+          ${ui.added[k] ? `<p class="toast">Your photo is one signal. It helps, but it does not prove the claim on its own, so the state only changes when other records agree.</p>` : ""}`;
+        $("#act-primary").onclick = () => { ui.done[k] = true; track("step_done", { step: `${k}_primary` }); render(); };
+        $("#act-add").onclick = () => { ui.added[k] = true; track("feature_used", { feature: "add_evidence" }); render(); };
+        $("#act-review").onclick = () => { ui.review[k] = true; track("feature_used", { feature: "human_review" }); render(); };
+      }
+      howto();
+    }
+
+    function howto() {
+      let text, target;
+      if (ui.view === "team") { text = 'Raise "Evidence needed to verify" and watch workload and wrong decisions trade off'; target = "#f-threshold"; }
+      else if (!ui.added.pickup_failed) { text = 'Tap "Add evidence" on the return pickup'; target = "#act-add"; }
+      else if (!ui.done.pickup_failed) { text = 'Tap "Confirm new pickup"'; target = "#act-primary"; }
+      else if (!ui.done.qc_rejection) { text = ui.k === "qc_rejection" ? 'Tap "Book re-inspection"' : 'Open the "QC check" tab'; target = ui.k === "qc_rejection" ? "#act-primary" : "#tab-qc_rejection"; }
+      else if (ui.k !== "wrong_product") { text = 'Open the "Wrong item" tab'; target = "#tab-wrong_product"; }
+      else if (ui.screen !== "today") { text = `Tap "Today's screen" to compare`; target = "#scr-today"; }
+      else { text = "Flip the switch to the Myntra team view"; target = "#viewtoggle"; }
+      $("#howto").textContent = text;
+      document.querySelectorAll(".pulse").forEach((e) => e.classList.remove("pulse"));
+      const t = $(target); if (t) t.classList.add("pulse");
+    }
+
+    // ---- Team view ----
+    const NAMES = { pickup_failed: "Return pickup", qc_rejection: "QC rejection", wrong_product: "Wrong product" };
+    const STATES = ["verified_adverse", "verified_customer", "incomplete", "conflicting", "suspected"];
+    const SNAME = { verified_adverse: "Verified against", verified_customer: "Verified for shopper", incomplete: "Incomplete", conflicting: "Conflicting", suspected: "Suspected" };
+    const wilson = (x, n) => { if (!n) return [0, 0]; const p = x / n, z = 1.96, d = 1 + z * z / n, c = p + z * z / (2 * n), m = z * Math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)); return [(c - m) / d, (c + m) / d]; };
+
+    function renderTeam() {
+      const rows = D.views.ledger_cube.filter((r) => team.type === "all" || r.exception_type === team.type);
+      const s = simulate(rows, team.T, team.R);
+      const pct = (a, b) => (b ? (100 * a / b).toFixed(1) : "0.0") + "%";
+      const contacts = D.views.contacts_and_expiry.filter((r) => team.type === "all" || r.exception_type === team.type);
+      const avgC = (o) => { const x = contacts.filter((r) => r.outcome === o); const n = x.reduce((a, r) => a + r.cases, 0); return n ? (x.reduce((a, r) => a + r.contacts_per_case * r.cases, 0) / n).toFixed(1) : "–"; };
+      $("#kpis").innerHTML = `
+        <div class="kpi"><div class="k">Adverse decisions on unverified evidence, today</div><div class="v">${pct(s.advUnver, s.adv)}</div><div class="d">${fmt(s.advUnver)} of ${fmt(s.adv)} adverse decisions</div></div>
+        <div class="kpi"><div class="k">Wrong adverse decisions (shopper was right)</div><div class="v"><s>${fmt(s.todayWrong)}</s> ${fmt(s.wrong)}</div><div class="d">Today, then with the ledger. Repeat contacts: ${avgC("adverse, customer was right")} per wrong case vs ${avgC("adverse, correct")}</div></div>
+        <div class="kpi"><div class="k">Investigations per 100 exceptions (workload)</div><div class="v">${(100 * s.inv / s.n).toFixed(1)}</div><div class="d">${fmt(s.inv - s.reviews)} retries or re-inspections, ${fmt(s.reviews)} human reviews</div></div>
+        <div class="kpi guard"><div class="k">Guardrail: fraud cases passed</div><div class="v"><s>${fmt(s.todayFraud)}</s> ${fmt(s.fraud)}</div><div class="d">Today, then with the ledger. Windows expired unresolved: ${fmt(s.todayExp)} then ${fmt(s.exp)}</div></div>`;
+      // evidence mix of today's adverse decisions, per type
+      const types = team.type === "all" ? Object.keys(NAMES) : [team.type];
+      $("#mix").innerHTML = types.map((ty) => {
+        const rr = D.views.ledger_cube.filter((r) => r.exception_type === ty && r.today_adverse);
+        const tot = rr.reduce((a, r) => a + r.n, 0), by = {};
+        rr.forEach((r) => { const st = stateOf(r, team.T); by[st] = (by[st] || 0) + r.n; });
+        const segs = STATES.map((st) => `<i class="s-${st}" style="width:${100 * (by[st] || 0) / tot}%" title="${SNAME[st]}: ${fmt(by[st] || 0)}"></i>`).join("");
+        const unv = tot - (by.verified_adverse || 0);
+        return `<div class="mixrow"><span>${NAMES[ty]}</span><div><div class="bar" role="img" aria-label="${NAMES[ty]}: ${pct(unv, tot)} not verified">${segs}</div><div class="updated">${pct(unv, tot)} not verified, ${fmt(tot)} adverse decisions</div></div></div>`;
+      }).join("");
+      $("#keys").innerHTML = STATES.map((st) => `<span><i class="s-${st}"></i>${SNAME[st]}</span>`).join("");
+      renderDrill(); renderTrend();
+    }
+
+    function renderDrill() {
+      const by = {};
+      D.views.drilldown.filter((r) => r.dimension === team.dim && (team.type === "all" || r.exception_type === team.type)).forEach((r) => {
+        const b = by[r.value] || (by[r.value] = { value: r.value, cases: 0, u: 0, c: 0 });
+        b.cases += r.cases; b.u += r.unverified_adverse; b.c += r.conflicting;
+      });
+      const list = Object.values(by).map((b) => ({ ...b, p: b.u / b.cases, ci: wilson(b.u, b.cases) }))
+        .sort((a, b) => (a.cases < 100) - (b.cases < 100) || b.p - a.p).slice(0, 10);
+      $("#drill").innerHTML = `<thead><tr><th>${$("#f-dim").selectedOptions[0].text}</th><th class="n">Cases</th><th class="n">Unverified adverse</th><th class="n">Rate</th><th>95% interval</th><th class="n">Conflicting</th></tr></thead><tbody>` +
+        list.map((b) => `<tr><td>${esc(b.value)} ${b.cases < 100 ? '<span class="floor">Below 100 cases</span>' : ""}</td><td class="n">${fmt(b.cases)}</td><td class="n">${fmt(b.u)}</td><td class="n">${(100 * b.p).toFixed(1)}%</td>
+          <td><span class="ci" aria-label="${(100 * b.ci[0]).toFixed(1)}% to ${(100 * b.ci[1]).toFixed(1)}%"><i style="left:${100 * b.ci[0]}%;width:${100 * (b.ci[1] - b.ci[0])}%"></i><b style="left:calc(${100 * b.p}% - 1px)"></b></span> <span class="updated">${(100 * b.ci[0]).toFixed(0)} to ${(100 * b.ci[1]).toFixed(0)}%</span></td><td class="n">${fmt(b.c)}</td></tr>`).join("") + "</tbody>";
+    }
+
+    function renderTrend() {
+      const rows = D.views.weekly_trend.filter((r) => r.fc === team.fc);
+      const W = 560, H = 190, L = 34, B = 26, T = 12, R = 10;
+      const x = (i) => L + i * (W - L - R) / Math.max(1, rows.length - 1), y = (v) => T + (H - T - B) * (1 - v / 100);
+      const line = (key) => rows.map((r, i) => (r[key] == null ? null : `${x(i)},${y(r[key])}`)).filter(Boolean).join(" ");
+      const grid = [0, 25, 50, 75, 100].map((v) => `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${v}%</text>`).join("");
+      const ticks = rows.map((r, i) => (i % 3 === 0 ? `<text x="${x(i)}" y="${H - 6}" text-anchor="middle">${new Date(r.week + "T00:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "short" })}</text>` : "")).join("");
+      const flags = rows.map((r, i) => (r.flagged ? `<circle cx="${x(i)}" cy="${y(r.pct_no_conclusive_evidence)}" r="5" fill="var(--neg)"/>` : "")).join("");
+      $("#trend").innerHTML = `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Weekly share for ${team.fc}">${grid}${ticks}
+        <polyline points="${line("trailing_4wk_avg")}" fill="none" stroke="var(--today)" stroke-width="2" stroke-dasharray="4 4"/>
+        <polyline points="${line("pct_no_conclusive_evidence")}" fill="none" stroke="var(--text)" stroke-width="2"/>${flags}</svg>
+        <div class="keys"><span><i style="background:var(--text)"></i>This week</span><span><i style="background:var(--today)"></i>Trailing 4-week average</span><span><i style="background:var(--neg);border-radius:50%"></i>Flagged: 15+ points above, 30+ cases</span></div>`;
+      const f = rows.filter((r) => r.flagged).map((r) => new Date(r.week + "T00:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "short" }));
+      $("#fc-flag").textContent = f.length ? `Flagged weeks: ${f.join(", ")}` : "No week flagged";
+    }
+
+    function renderStatic() {
+      const ab = D.views.adverse_by_evidence, tot = ab.reduce((a, r) => a + r.adverse_decisions, 0);
+      const unv = tot - ab.filter((r) => r.evidence_state === "verified_adverse").reduce((a, r) => a + r.adverse_decisions, 0);
+      const n = D.views.ledger_cube.reduce((a, r) => a + r.n, 0);
+      $("#h-num").textContent = (100 * unv / tot).toFixed(0) + "%";
+      $("#h-sub").textContent = `${fmt(unv)} of ${fmt(tot)}, synthetic sample of ${fmt(n)} disputed exceptions`;
+      $("#synth-note").textContent = `Synthetic: ${fmt(n)} disputed exceptions, Sep to Dec 2026. Signal weights follow the brief; today's rule and the investigation accuracy are assumptions. Results are a synthetic scenario, not Myntra's performance.`;
+      const upd = D.fetched_at ? new Date(D.fetched_at).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) : "–";
+      $("#t-updated").textContent = `Data last updated ${upd}`;
+      $("#r-updated").textContent = `Data last updated ${upd}`;
+      $("#ageing").innerHTML = `<thead><tr><th>Evidence state</th><th class="n">Cases</th><th class="n">Median days</th><th class="n">p90 days</th><th class="n">Still open</th></tr></thead><tbody>` +
+        D.views.ageing.map((r) => `<tr><td>${SNAME[r.evidence_state]}</td><td class="n">${fmt(r.cases)}</td><td class="n">${r.median_days}</td><td class="n">${r.p90_days}</td><td class="n">${r.open_pct}%</td></tr>`).join("") + "</tbody>";
+      $("#qc").innerHTML = `<thead><tr><th>Category</th><th class="n">Appeals</th><th class="n">Overturned</th><th>95% interval</th></tr></thead><tbody>` +
+        D.views.qc_overturn.map((r) => `<tr><td>${esc(r.category)} ${r.below_floor ? '<span class="floor">Below 100</span>' : ""}</td><td class="n">${r.appeals}</td><td class="n">${r.pct_overturned}%</td><td class="updated">${r.wilson_low} to ${r.wilson_high}%</td></tr>`).join("") + "</tbody>";
+      $("#reviews").innerHTML = `<thead><tr><th>App</th><th class="n">Reviews</th><th>Dates</th><th class="n">1-2 star</th><th class="n">Pickup</th><th class="n">QC</th><th class="n">Wrong item</th><th class="n">Name one</th></tr></thead><tbody>` +
+        D.views.review_mentions.map((r) => `<tr><td>${esc(r.app)}</td><td class="n">${r.reviews}</td><td>${r.first_day} to ${r.last_day}</td><td class="n">${r.low_star}</td><td class="n">${r.pickup}</td><td class="n">${r.qc}</td><td class="n">${r.wrong_product}</td><td class="n">${r.pct_low_star_naming_one}%</td></tr>`).join("") + "</tbody>";
+      const fcs = [...new Set(D.views.weekly_trend.map((r) => r.fc))].sort();
+      $("#f-fc").innerHTML = fcs.map((f) => `<option ${f === team.fc ? "selected" : ""}>${f}</option>`).join("");
+    }
+
+    function render() {
+      $("#customer").hidden = ui.view !== "customer"; $("#team").hidden = ui.view !== "team";
+      $("#viewtoggle").setAttribute("aria-checked", ui.view === "team");
+      $("#lbl-cust").classList.toggle("on", ui.view === "customer"); $("#lbl-team").classList.toggle("on", ui.view === "team");
+      if (!D) return;
+      if (ui.view === "customer") renderCustomer(); else { renderTeam(); howto(); }
+    }
+
+    // ---- wiring ----
+    document.querySelectorAll(".case").forEach((b) => (b.onclick = () => { ui.k = b.dataset.k; ui.screen = "fix"; track("step_done", { step: `open_${ui.k}` }); render(); }));
+    document.querySelectorAll(".seg button").forEach((b) => (b.onclick = () => { ui.screen = b.dataset.s; if (ui.screen === "today") track("step_done", { step: "today_screen" }); render(); }));
+    const flip = () => { ui.view = ui.view === "customer" ? "team" : "customer"; track("step_done", { step: `${ui.view}_view` }); render(); };
+    $("#viewtoggle").onclick = flip; $("#lbl-cust").onclick = () => ui.view === "team" && flip(); $("#lbl-team").onclick = () => ui.view === "customer" && flip();
+    $("#f-type").onchange = (e) => { team.type = e.target.value; track("feature_used", { feature: "type_filter" }); renderTeam(); };
+    $("#f-threshold").oninput = (e) => { team.T = +e.target.value; $("#o-threshold").textContent = team.T; renderTeam(); };
+    $("#f-threshold").onchange = () => track("feature_used", { feature: "threshold" });
+    $("#f-acc").oninput = (e) => { team.R = e.target.value / 100; $("#o-acc").textContent = e.target.value + "%"; renderTeam(); };
+    $("#f-dim").onchange = (e) => { team.dim = e.target.value; track("feature_used", { feature: "drilldown" }); renderDrill(); };
+    $("#f-fc").onchange = (e) => { team.fc = e.target.value; renderTrend(); };
+    const th = $("#theme");
+    th.setAttribute("aria-checked", document.documentElement.dataset.theme === "dark");
+    th.onclick = () => { const dark = document.documentElement.dataset.theme !== "dark"; document.documentElement.dataset.theme = dark ? "dark" : "light"; localStorage.setItem("theme", dark ? "dark" : "light"); th.setAttribute("aria-checked", dark); };
+
+    loadData().then((d) => {
+      D = d;
+      d.views.sample_receipts.forEach((r) => { (receipts[r.exception_type] ||= { opened_on: r.opened_on, signals: [] }).signals.push(r); });
+      renderStatic();
+      if (location.hash === "#team") ui.view = "team";  // deep link to the team view
+      render();
+    });
+
     // Intro dialog from project.json (copied next to this page by check.sh); shown once per browser.
     const intro = document.getElementById("intro");
     fetch("project.json").then((r) => r.json()).then(({ intro: i }) => {
       const rows = [["The problem", i.problem], ["Evidence", i.evidence], ["What this does", i.solution], ["Try first", i.tryFirst]];
-      document.getElementById("intro-body").innerHTML = rows.map(([k, v]) => `<dt>${k}</dt><dd></dd>`).join("");
+      document.getElementById("intro-body").innerHTML = rows.map(([k]) => `<dt>${k}</dt><dd></dd>`).join("");
       document.querySelectorAll("#intro-body dd").forEach((dd, n) => (dd.textContent = rows[n][1]));
       if (!localStorage.getItem("introSeen")) { intro.showModal(); localStorage.setItem("introSeen", "1"); }
     }).catch(() => {});
     document.getElementById("about").onclick = () => intro.showModal();
-
   </script>
   <script src="guide.js"></script>
   <script>
-    // Step-by-step guide ("Prototype page layout" item 8 in build_project.md): one step per tap of the main
-    // journey, then the view switch and "Check the numbers". See the top of guide.js for the step format.
     Guide.init({
-      reset: () => {},
-      steps: [],
+      reset: () => {
+        ui = { view: "customer", k: "pickup_failed", screen: "fix", added: {}, done: {}, review: {} };
+        Object.assign(team, { type: "all", T: 3, R: 0.9, dim: "fc", fc: "FC-DEL-2" });
+        $("#f-type").value = "all"; $("#f-threshold").value = 3; $("#o-threshold").textContent = 3; $("#f-acc").value = 90; $("#o-acc").textContent = "90%"; $("#f-dim").value = "fc";
+        render();
+      },
+      steps: [
+        { el: "#act-add", text: 'Tap "Add evidence"', why: "The courier's code alone is weak evidence. Your photo is one more signal, not proof, so the state stays incomplete.", done: () => !!ui.added.pickup_failed },
+        { el: "#act-primary", text: 'Tap "Confirm new pickup"', why: "Instead of a failed pickup closing the return, a new slot is set and the return window stays protected.", done: () => !!ui.done.pickup_failed },
+        { el: "#tab-qc_rejection", text: 'Open the "QC check" tab', why: "A doorstep rejection with no photo or tag check is not final.", done: () => ui.k === "qc_rejection" },
+        { el: "#act-primary", text: 'Tap "Book re-inspection"', why: "A different inspector re-checks before anything is final.", done: () => !!ui.done.qc_rejection },
+        { el: "#tab-wrong_product", text: 'Open the "Wrong item" tab', why: "Here strong records disagree, so the decision is frozen and a person reviews it.", done: () => ui.k === "wrong_product" },
+        { el: "#scr-today", text: `Tap "Today's screen"`, why: "The same case today: a closed status with no evidence, next step or date (illustrative).", done: () => ui.screen === "today" },
+        { el: "#viewtoggle", text: "Flip this switch to the Myntra team view", why: "The CE analyst's console behind the receipts.", done: () => ui.view === "team" },
+        { el: "#f-threshold", text: 'Raise "Evidence needed to verify"', why: "Stricter verification cuts wrong adverse decisions but raises investigations. That is the trade-off to tune.", done: () => team.T !== 3 },
+        { el: "#f-dim", text: 'Change "Break down by"', why: "Find which FC, courier, hub or seller makes the most unverified decisions. Small groups are flagged, not ranked.", done: () => team.dim !== "fc" },
+        { el: ".verify", text: "Every number links to its SQL and CSV here", why: 'Tap "Guide me" any time to go again.', finish: true },
+      ],
     });
   </script>
 </body>

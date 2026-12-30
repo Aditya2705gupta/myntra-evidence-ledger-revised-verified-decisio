@@ -1,24 +1,34 @@
 {
-  "track": "REPLACE: product or data",
+  "track": "data",
   "teardown": "phone",
   "dataSource": {
-    "kind": "REPLACE: live, api, kaggle or synthetic",
-    "urls": [],
-    "why": ""
+    "kind": "live",
+    "urls": [
+      "https://itunes.apple.com/in/rss/customerreviews/page=1/id=907394059/sortby=mostrecent/json",
+      "https://itunes.apple.com/in/rss/customerreviews/page=1/id=1113425372/sortby=mostrecent/json",
+      "https://itunes.apple.com/in/rss/customerreviews/page=1/id=1439872423/sortby=mostrecent/json"
+    ],
+    "why": "The 500 most recent App Store India reviews each for Myntra, AJIO and Nykaa Fashion (rating, title, text, version, date; reviewer names dropped), used to count pickup, QC and wrong-item complaints. The 6,000 exception cases and their evidence signals are synthetic and labelled so."
   },
-  "title": "REPLACE: the outcome, not the tool",
-  "vercelName": "REPLACE: company + idea in 2-4 words, lowercase-hyphenated, e.g. housing-owner-check",
-  "summary": "REPLACE: 2–3 sentences: the problem, what was built, the headline result",
-  "pitch": "REPLACE: one or two lines for the LinkedIn message, 40 words max",
-  "headlineMetric": "REPLACE: the one number, e.g. median refund wait 3.1 → 1.4 days",
+  "title": "Stop closing Myntra returns against shoppers on evidence nobody checked",
+  "vercelName": "myntra-evidence-ledger",
+  "summary": "When a pickup is marked failed, a QC check rejects a return or a wrong-item claim is closed, the shopper sees a verdict with no evidence. I built an evidence ledger: a rule that sorts each case into verified, incomplete, conflicting or suspected, a customer receipt and a CE console. In a synthetic sample of 6,000 disputed exceptions, 56% of adverse decisions (2,836 of 5,061) stood on unverified evidence; with the ledger, wrong adverse decisions fall from 2,308 to 497 at 47.6 investigations per 100 cases.",
+  "pitch": "I built an evidence ledger for Myntra post-purchase disputes: in a synthetic sample, 56% of adverse decisions stood on unverified evidence, and verifying first cut wrong ones from 2,308 to 497, at a stated review cost.",
+  "headlineMetric": "56% of adverse decisions on unverified evidence (synthetic); wrong adverse decisions 2,308 to 497 with the ledger",
   "skills": [
     "SQL",
-    "Python"
+    "Python",
+    "Root cause analysis",
+    "Wilson intervals and volume floors",
+    "Process and policy design",
+    "Dashboarding",
+    "Cost-benefit sensitivity",
+    "Voice of customer"
   ],
   "intro": {
-    "problem": "REPLACE: what is broken today, one sentence",
-    "evidence": "REPLACE: the public evidence, one sentence",
-    "solution": "REPLACE: what this prototype does, one sentence",
-    "tryFirst": "REPLACE: the first thing to click or change"
+    "problem": "A return pickup marked failed, a QC rejection or a closed wrong-item claim can go against the shopper on one unchecked record, and the return window runs out while they chase it.",
+    "evidence": "Dated public posts from Jul to Dec 2026 describe pickups marked failed with no visit, QC declines with no reason shown and wrong-item claims closed despite photos. A pilot of 72 such complaints is self-selected: it shows the problem exists, not how often.",
+    "solution": "A rule that holds any adverse decision until two records agree, a receipt that shows the shopper each record, the next step and a protected window, and a CE console that sizes the trade-off on synthetic data.",
+    "tryFirst": "Tap \"Add evidence\" on the return pickup, then flip to the Myntra team view and raise \"Evidence needed to verify\"."
   }
 }
